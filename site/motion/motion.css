@@ -186,3 +186,26 @@ html[data-sky="day"] #topbar svg,
 html[data-sky="cloud"] #topbar svg {
   color: var(--color-taxi);
 }
+
+/* A soft scrim under the top bar, in the current sky's color, so text never collides with it */
+#topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--bar-scrim) 0%, var(--bar-scrim) 45%, transparent 100%);
+  transition: opacity 240ms ease;
+}
+html {
+  --bar-scrim: color-mix(in oklab, var(--color-night) 88%, transparent);
+}
+html[data-sky="midnight"] {
+  --bar-scrim: color-mix(in oklab, var(--color-midnight) 88%, transparent);
+}
+html[data-sky="day"] {
+  --bar-scrim: color-mix(in oklab, var(--color-sky) 88%, transparent);
+}
+html[data-sky="cloud"] {
+  --bar-scrim: color-mix(in oklab, var(--color-cloud) 90%, transparent);
+}
