@@ -55,7 +55,7 @@ export function LandingScene() {
           { transform: "translate(6px,-2px) rotate(3deg)", offset: 0.35 },
           { transform: "translate(0,0) rotate(0deg)" },
         ],
-        { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+        { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
       );
     };
     stub?.addEventListener("click", onStub);

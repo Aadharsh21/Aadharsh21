@@ -32,9 +32,12 @@
     top: calc(var(--bar-h) + 3rem);
   }
 }
+.sk-head {
+  container-type: inline-size;
+}
 .sk-title {
   font-weight: 800;
-  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw, 34cqi);
   line-height: 0.86;
   text-transform: uppercase;
 }

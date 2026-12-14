@@ -104,7 +104,7 @@ export function StopoversScene() {
       const b = story.getBoundingClientRect();
       story.style.transformOrigin = `${s.left + s.width / 2 - b.left}px ${s.top + s.height / 2 - b.top}px`;
       if (motion)
-        story.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "scale(1)" }], {
+        story.animate([{ opacity: 0, transform: "scale(0.88)" }, { opacity: 1, transform: "scale(1)" }], {
           duration: 260,
           easing: ENTER,
         });

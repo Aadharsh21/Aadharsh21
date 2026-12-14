@@ -29,9 +29,12 @@
     min-height: min(100svh - var(--bar-h), 52rem);
   }
 }
+.cb-head {
+  container-type: inline-size;
+}
 .cb-title {
   font-weight: 800;
-  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw, 26cqi);
   line-height: 0.86;
   text-transform: uppercase;
 }
@@ -336,22 +339,22 @@ html:not(.js) .cb-ch {
 }
 /* the prints fan out each time the channel comes on */
 html.js .cb-ch[data-active] .cb-table .cb-print {
-  animation: cb-fan 520ms var(--ease-enter) backwards;
+  animation: cb-fan 300ms var(--ease-enter) backwards;
 }
 html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(2) {
-  animation-delay: 50ms;
+  animation-delay: 40ms;
 }
 html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(3) {
-  animation-delay: 100ms;
+  animation-delay: 80ms;
 }
 html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(4) {
-  animation-delay: 150ms;
+  animation-delay: 120ms;
 }
 @keyframes cb-fan {
   from {
     opacity: 0;
-    translate: 0 18px;
-    rotate: -4deg;
+    translate: 0 12px;
+    rotate: -3deg;
   }
 }
 .cb-row {

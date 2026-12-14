@@ -30,9 +30,13 @@
     min-height: min(100svh - var(--bar-h), 52rem);
   }
 }
+.st-head {
+  container-type: inline-size;
+}
 .st-title {
   font-weight: 800;
-  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  /* "STOPOVERS" is about 4.2em wide: it never outgrows its column */
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw, 23cqi);
   line-height: 0.86;
   text-transform: uppercase;
   color: var(--color-cloud);

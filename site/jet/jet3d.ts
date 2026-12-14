@@ -262,8 +262,9 @@ export type LandingScene = {
 };
 
 export function createLandingScene(canvas: HTMLCanvasElement): LandingScene {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // high-density screens skip MSAA: it costs the most there and shows the least
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: window.devicePixelRatio < 1.5, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // capped at 2, adapts down below
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -408,13 +409,25 @@ export function createLandingScene(canvas: HTMLCanvasElement): LandingScene {
     camera.lookAt(look);
   };
 
+  // Adaptive sharpness: if frames run slow, step the pixel ratio down (never below 1)
+  const maxDpr = Math.min(window.devicePixelRatio, 2);
+  let dpr = maxDpr;
+  let slow = 0;
   const frame = () => {
     raf = 0;
     if (dead || !visible) return;
     tilt.x += (tilt.tx - tilt.x) * 0.08;
     tilt.y += (tilt.ty - tilt.y) * 0.08;
     place();
+    const t0 = performance.now();
     renderer.render(scene, camera);
+    const took = performance.now() - t0;
+    slow = took > 10 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 6 && dpr > 1) {
+      dpr = Math.max(1, dpr - 0.25);
+      renderer.setPixelRatio(dpr);
+      slow = 0;
+    }
     if (Math.abs(tilt.tx - tilt.x) > 0.001 || Math.abs(tilt.ty - tilt.y) > 0.001) request();
   };
   function request() {
@@ -422,6 +435,13 @@ export function createLandingScene(canvas: HTMLCanvasElement): LandingScene {
   }
 
   resize();
+  // Compile the shaders ahead of the first frame, off the main path where the browser allows,
+  // so the scene does not hitch the first time it comes into view.
+  place();
+  void renderer
+    .compileAsync(scene, camera)
+    .catch(() => undefined)
+    .then(() => request());
 
   return {
     setProgress(p) {
