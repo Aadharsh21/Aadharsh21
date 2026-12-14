@@ -1,0 +1,188 @@
+/* Sky, status pill and route menu */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+.sky-night {
+  background: var(--color-night);
+}
+.sky-midnight {
+  /* the night sky lifts slightly toward the horizon */
+  background: linear-gradient(to top, color-mix(in oklab, var(--color-midnight) 86%, var(--color-sky)) 0%, var(--color-midnight) 55%);
+}
+.sky-day {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-sky) 78%, var(--color-taxi)) 0%, var(--color-sky) 55%, color-mix(in oklab, var(--color-sky) 70%, var(--color-cloud)) 100%);
+}
+.sky-cloud {
+  background: var(--color-cloud);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-layer {
+    transition: opacity 200ms linear;
+  }
+}
+
+/* Status pill */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  background: color-mix(in oklab, var(--color-night) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-data);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  color: var(--color-cloud-dim);
+  white-space: nowrap;
+  transition:
+    transform 120ms var(--ease-enter),
+    border-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.pill:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    border-color: color-mix(in oklab, var(--color-taxi-night) 60%, var(--color-hairline));
+  }
+}
+.pill-dot {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-cloud-faint);
+}
+.pill-belt {
+  align-items: center;
+  margin-left: 0.125rem;
+  color: var(--color-taxi-night);
+  transition: color 300ms ease, opacity 300ms ease;
+}
+.pill-belt[data-on="false"] {
+  color: var(--color-cloud-faint);
+  opacity: 0.45;
+}
+
+/* Route menu: grows from the pill, closes faster than it opens */
+.route-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  width: min(20rem, calc(100vw - 2rem));
+  /* centered under the pill; not the translate property, the CSS minifier drops it next to transform */
+  margin-left: calc(min(20rem, calc(100vw - 2rem)) / -2);
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-hairline);
+  background: color-mix(in oklab, var(--color-night) 92%, var(--color-midnight));
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
+  transform-origin: top center;
+  opacity: 0;
+  transform: scale(0.96) translateY(-0.25rem);
+  visibility: hidden;
+  transition:
+    opacity 120ms var(--ease-exit),
+    transform 120ms var(--ease-exit),
+    visibility 0s linear 120ms;
+}
+.route-menu[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 200ms var(--ease-enter),
+    transform 220ms var(--ease-enter),
+    visibility 0s;
+}
+.route-title {
+  padding: 0.25rem 0.5rem 0.5rem;
+  font-family: var(--font-data);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-cloud-faint);
+}
+.route-menu button {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 1rem;
+  color: var(--color-cloud);
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+.route-menu button:active {
+  background: color-mix(in oklab, var(--color-cloud) 10%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .route-menu button:hover {
+    background: color-mix(in oklab, var(--color-cloud) 7%, transparent);
+  }
+}
+.route-menu button[aria-current="true"] .route-label {
+  color: var(--color-taxi-night);
+}
+.route-place {
+  font-family: var(--font-data);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  color: var(--color-cloud-faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-menu,
+  .route-menu[data-open="true"] {
+    transform: none;
+  }
+}
+
+/* Light skies: the top bar switches to ink so it stays readable */
+#topbar {
+  transition: color 240ms ease;
+}
+#topbar > a {
+  color: inherit;
+}
+html[data-sky="day"] #topbar,
+html[data-sky="cloud"] #topbar {
+  color: var(--color-ink);
+}
+html[data-sky="day"] .pill,
+html[data-sky="cloud"] .pill {
+  background: color-mix(in oklab, var(--color-cloud) 78%, transparent);
+  border-color: color-mix(in oklab, var(--color-ink) 14%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 78%, var(--color-cloud));
+}
+html[data-sky="day"] .pill .text-cloud,
+html[data-sky="cloud"] .pill .text-cloud {
+  color: var(--color-ink);
+}
+html[data-sky="day"] .pill-belt,
+html[data-sky="cloud"] .pill-belt {
+  color: var(--color-taxi);
+}
+html[data-sky="day"] #topbar svg,
+html[data-sky="cloud"] #topbar svg {
+  color: var(--color-taxi);
+}

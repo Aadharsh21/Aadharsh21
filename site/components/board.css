@@ -6,7 +6,7 @@
   --board-pad: clamp(0.75rem, 2vw, 1.5rem);
   --col-gap: 1.1;
   /* 37 tiles at 0.8em (0.72em tile + 0.08em gap), 3 column gaps */
-  --flap-size: min(2.5rem, calc((100cqi - 2 * var(--board-pad)) / 32.8));
+  --flap-size: min(2.5rem, calc((100cqi - 2 * var(--board-pad)) / 32.8), 4.1svh);
 }
 
 .board-rows {

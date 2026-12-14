@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { person } from "@/content/profile";
 import { SmoothScroll } from "@/motion/SmoothScroll";
+import { FlightDirector } from "@/motion/FlightDirector";
 import "./globals.css";
 import "@/components/flap.css";
 import "@/components/board.css";
+import "@/motion/motion.css";
+import "@/chapters/takeoff.css";
+import "@/chapters/climb.css";
 
 const bigShoulders = localFont({
   src: "../fonts/BigShouldersDisplay-Variable.woff2",
@@ -74,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to contact
         </a>
         <SmoothScroll />
+        <FlightDirector />
         {children}
       </body>
     </html>

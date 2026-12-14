@@ -1,0 +1,152 @@
+/* Chapter 2: takeoff from Madurai. Static still by default; html.scenes turns it into the pinned stage. */
+
+.takeoff {
+  --horizon: 50%;
+  /* the city sits where the lit runway ends, just under the vanishing point */
+  --city: 57.5%;
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.tk-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tk-city {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 16svh;
+  top: calc(var(--city) - 16svh * 0.78);
+}
+
+.tk-ground {
+  position: absolute;
+  inset: 0;
+  perspective: 700px;
+  perspective-origin: 50% var(--horizon);
+}
+.tk-runway {
+  --rw: clamp(420px, 66vw, 1000px);
+  position: absolute;
+  left: calc(50% - var(--rw) / 2);
+  bottom: -2%;
+  width: var(--rw);
+  height: 220vh;
+  transform: rotateX(84deg);
+  transform-origin: 50% 100%;
+  overflow: hidden;
+}
+.tk-asphalt {
+  position: absolute;
+  inset: 0 22%;
+  background: linear-gradient(90deg, #080b12, #0d121c 50%, #080b12);
+}
+.tk-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -360px; /* one repeat of the light pattern (360px) above, so the loop is seamless */
+  bottom: 0;
+  /* Runway lights: drawn dots repeating down the runway (edge lights white, taxiway lights blue) */
+  background:
+    linear-gradient(to bottom, var(--color-cloud) 0 45%, transparent 45%) 50% 0 / 6px 120px repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6.4' fill='%23F4F7FB'/%3E%3C/svg%3E") 21.5% 0 / 16px 90px repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6.4' fill='%23F4F7FB'/%3E%3C/svg%3E") 78.5% 0 / 16px 90px repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%238FB0FF'/%3E%3C/svg%3E") 6% 0 / 16px 180px repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%238FB0FF'/%3E%3C/svg%3E") 94% 0 / 16px 180px repeat-y;
+}
+.tk-fixed {
+  position: absolute;
+  inset: 0 22%;
+}
+.tk-threshold {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 1.2%;
+  height: 1.6%;
+  background: repeating-linear-gradient(90deg, var(--color-cloud) 0 5%, transparent 5% 9%);
+  opacity: 0.9;
+}
+
+.tk-jet {
+  position: absolute;
+  left: 50%;
+  bottom: 9svh;
+  width: clamp(220px, 34vw, 520px);
+  translate: -50% 0;
+  transform-origin: 50% 60%;
+}
+.tk-trail {
+  position: absolute;
+  left: 50%;
+  margin-left: -1px;
+  bottom: calc(9svh + clamp(220px, 34vw, 520px) * 0.2);
+  width: 2px;
+  height: 36svh;
+  background: linear-gradient(to top, transparent, color-mix(in oklab, var(--color-cloud) 85%, transparent));
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.tk-line {
+  display: none;
+}
+
+.tk-title {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--bar-h) + clamp(1rem, 6svh, 4rem));
+  max-width: 11ch;
+  font-size: min(clamp(2.75rem, 7vw, 6rem), 14vw);
+  line-height: 0.9;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-cloud);
+}
+
+/* Scenes on: the takeoff sits under the departures screen inside one pinned stage */
+html.scenes .ground {
+  position: relative;
+}
+html.scenes .ground > .takeoff {
+  /* The stage is the bottom screen of the opening: on short screens the opening is taller than one screen */
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100svh;
+  min-height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+html.scenes .ground > #departures {
+  position: relative;
+  z-index: 1;
+}
+html.scenes .tk-line {
+  display: block;
+  position: absolute;
+  height: 2px;
+  background: var(--color-cloud);
+  transform-origin: 50% 50%;
+}
+
+@media (max-width: 640px) {
+  .takeoff {
+    --horizon: 46%;
+  }
+  .tk-runway {
+    --rw: 150vw;
+  }
+  .tk-jet {
+    width: 74vw;
+    bottom: 12svh;
+  }
+  .tk-trail {
+    bottom: calc(12svh + 74vw * 0.2);
+  }
+}

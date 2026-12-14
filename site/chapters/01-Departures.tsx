@@ -1,9 +1,10 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { boardColumns, boardRows, person, type BoardRow } from "@/content/profile";
+import { boardColumns, boardRows, chapterAttrs, person, type BoardRow } from "@/content/profile";
 import { padFlap, SplitFlap } from "@/components/SplitFlap";
 import { runFlaps, setFlapText, type FlapField } from "@/components/flapEngine";
+import { registerStatusFlipper } from "@/components/boardApi";
 import { ArrowDownIcon, DownloadIcon, MailIcon, PlaneIcon } from "@/components/icons";
 
 type Col = keyof typeof boardColumns;
@@ -32,11 +33,11 @@ function localClock(d = new Date()) {
 export function Departures() {
   return (
     <section
-      id="departures"
+      {...chapterAttrs("departures", true)}
       aria-labelledby="name"
-      className="relative flex min-h-[100svh] flex-col bg-night px-[var(--gutter)] pt-[calc(var(--bar-h)+clamp(0.5rem,3.5vh,3.5rem))] pb-8"
+      className="relative flex min-h-[100svh] flex-col px-[var(--gutter)] pt-[calc(var(--bar-h)+clamp(0.5rem,3.5vh,3.5rem))] pb-8"
     >
-      <div className="grid gap-x-12 gap-y-5 sm:gap-y-7 xl:grid-cols-12 xl:items-end">
+      <div className="hero-block grid gap-x-12 gap-y-5 sm:gap-y-7 xl:grid-cols-12 xl:items-end">
         <h1
           id="name"
           className="min-w-0 font-display text-[min(clamp(3.25rem,10vw,7rem),17vw,12svh)] leading-[0.86] font-[900] tracking-[0.005em] text-cloud uppercase xl:col-span-8"
@@ -130,7 +131,32 @@ function Board() {
     });
 
     el.dataset.board = "live";
-    return runFlaps(fields, { flipMs: FLIP_MS, staggerMs: STAGGER_MS, reduced });
+    const stopIntro = runFlaps(fields, { flipMs: FLIP_MS, staggerMs: STAGGER_MS, reduced });
+
+    // Your flight's status flips when the takeoff starts, and back when scrolling up.
+    const statusField = aa21Row?.querySelector<HTMLElement>(".cell-status [data-flap]");
+    let shown = statusField?.dataset.flap ?? "";
+    let stopFlip: (() => void) | null = null;
+    const unregister = registerStatusFlipper((text) => {
+      if (!statusField) return;
+      const to = padFlap(text, boardColumns.status.width);
+      if (to === shown) return;
+      stopIntro();
+      stopFlip?.();
+      const from = shown;
+      shown = to;
+      stopFlip = runFlaps([{ el: statusField, from, to, startAt: 0, flips: 3 }], {
+        flipMs: 70,
+        staggerMs: 22,
+        reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
+    });
+
+    return () => {
+      stopIntro();
+      stopFlip?.();
+      unregister();
+    };
   }, []);
 
   return (

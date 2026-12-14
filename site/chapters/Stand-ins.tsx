@@ -6,19 +6,21 @@
 
 import {
   capstone,
-  dubai,
+  chapterAttrs,
+  type ChapterId,
   education,
   hackathons,
   landing,
   mlProjects,
   offDuty,
-  origin,
   person,
   projects,
   skills,
   systems,
 } from "@/content/profile";
 
+// Stand-ins keep their own background until their scenes are built; the sky engine
+// still sets the pill and top bar colors from their data-sky.
 const sky = {
   night: "bg-night text-cloud",
   midnight: "bg-midnight text-cloud",
@@ -32,14 +34,14 @@ function Chapter({
   title,
   children,
 }: {
-  id: string;
+  id: ChapterId;
   tone: keyof typeof sky;
   title: string;
   children: React.ReactNode;
 }) {
   const dark = tone === "night" || tone === "midnight";
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`${sky[tone]} chapter-standin px-[var(--gutter)] py-[clamp(4rem,12vh,8rem)]`}>
+    <section {...chapterAttrs(id)} aria-labelledby={`${id}-h`} className={`${sky[tone]} chapter-standin px-[var(--gutter)] py-[clamp(4rem,12vh,8rem)]`}>
       <div className="mx-auto grid max-w-[80rem] gap-10 lg:grid-cols-12">
         <h2
           id={`${id}-h`}
@@ -60,25 +62,6 @@ function Meta({ children }: { children: React.ReactNode }) {
 export function StandIns() {
   return (
     <>
-      <Chapter id="takeoff" tone="night" title="Takeoff from Madurai">
-        <p className="text-[1.375rem] leading-[1.4] text-cloud">{origin.born}</p>
-      </Chapter>
-
-      <Chapter id="climb" tone="midnight" title={dubai.heading}>
-        <p>
-          {dubai.school} {dubai.languages}
-        </p>
-        {dubai.waypoints.map((w) => (
-          <div key={w.id} className="flex flex-col gap-2 border-t border-cloud/15 pt-5">
-            <h3 className="text-[1.25rem] font-medium text-cloud">
-              {w.role}, {w.org}
-            </h3>
-            <Meta>{w.when}</Meta>
-            <p>{w.text}</p>
-          </div>
-        ))}
-      </Chapter>
-
       <Chapter id="cruise" tone="day" title={`${education.school}`}>
         <p className="text-[1.25rem] text-ink">
           {education.degree}, {education.when}.

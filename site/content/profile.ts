@@ -91,18 +91,35 @@ export const boardColumns = {
   status: { label: "STATUS", width: 9 },
 } as const;
 
-/** The nine chapters, in flight order. */
+/** The nine chapters, in flight order. Phase, place and altitude feed the status pill. */
 export const chapters = [
-  { id: "departures", label: "Departures", phase: "AT GATE", place: "MADURAI", sky: "night" },
-  { id: "takeoff", label: "Takeoff", phase: "TAKEOFF", place: "MADURAI", sky: "night" },
-  { id: "climb", label: "Climb", phase: "CLIMBING", place: "OVER DUBAI", sky: "midnight" },
-  { id: "cruise", label: "Cruise", phase: "CRUISE", place: "OVER TEMPE", sky: "day" },
-  { id: "manifest", label: "Projects", phase: "CRUISE", place: "OVER TEMPE", sky: "cloud" },
-  { id: "stopovers", label: "Hackathons", phase: "STOPOVER", place: "TEMPE", sky: "midnight" },
-  { id: "skills", label: "Skills", phase: "CRUISE", place: "OVER TEMPE", sky: "day" },
-  { id: "cabin", label: "Off duty", phase: "CRUISE", place: "CABIN", sky: "midnight" },
-  { id: "landing", label: "Contact", phase: "LANDING", place: "YOUR TEAM", sky: "night" },
+  { id: "departures", label: "Departures", phase: "AT GATE", place: "MADURAI", alt: 0, seatbelt: true, sky: "night" },
+  { id: "takeoff", label: "Takeoff", phase: "TAKEOFF", place: "MADURAI", alt: 0, seatbelt: true, sky: "night" },
+  { id: "climb", label: "Dubai", phase: "CLIMBING", place: "OVER DUBAI", alt: 18400, seatbelt: true, sky: "midnight" },
+  { id: "cruise", label: "ASU and Boeing", phase: "CRUISE", place: "OVER TEMPE", alt: 36000, seatbelt: false, sky: "day" },
+  { id: "manifest", label: "Projects", phase: "CRUISE", place: "OVER TEMPE", alt: 36000, seatbelt: false, sky: "cloud" },
+  { id: "stopovers", label: "Hackathons", phase: "CRUISE", place: "STOPOVERS", alt: 36000, seatbelt: false, sky: "midnight" },
+  { id: "skills", label: "Skills", phase: "CRUISE", place: "OVER TEMPE", alt: 36000, seatbelt: false, sky: "day" },
+  { id: "cabin", label: "Off duty", phase: "CRUISE", place: "CABIN", alt: 36000, seatbelt: false, sky: "midnight" },
+  { id: "landing", label: "Contact", phase: "LANDING", place: "YOUR TEAM", alt: 0, seatbelt: true, sky: "night" },
 ] as const;
+
+export type ChapterId = (typeof chapters)[number]["id"];
+
+/** Attributes the flight director reads from each chapter section. */
+export function chapterAttrs(id: ChapterId, scene = false) {
+  const c = chapters.find((x) => x.id === id)!;
+  return {
+    id: c.id,
+    "data-chapter": c.id,
+    "data-sky": c.sky,
+    "data-phase": c.phase,
+    "data-place": c.place,
+    "data-alt": c.alt,
+    "data-seatbelt": c.seatbelt ? "on" : "off",
+    ...(scene ? { "data-scene": "true" } : {}),
+  };
+}
 
 export const origin = {
   born: "Born in Madurai, India.",
