@@ -305,6 +305,17 @@ export const projects: Project[] = [
   },
 ];
 
+// WhoKnows gets its own screen in the projects chapter too (decided Dec 14), as well as its DevHacks stamp.
+projects.push({
+  id: "whoknows",
+  name: "WhoKnows",
+  when: "Oct 2026, DevHacks",
+  stack: ["Python", "AI agents", "Next.js"],
+  summary: "A multi-agent system that routes a question to the teammate who knows the answer.",
+  proof: ["Cut average wait from 41 to 21 minutes in a 1,050-question simulation", "My idea, built with a teammate"],
+  links: [{ label: "View the repo", href: "https://github.com/swadlabs/WhoKnows" }],
+});
+
 export const mlProjects = {
   name: "Machine learning projects",
   stack: ["Python", "LightGBM", "scikit-learn"],
