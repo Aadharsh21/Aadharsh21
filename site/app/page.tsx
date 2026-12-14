@@ -3,6 +3,7 @@ import { Takeoff } from "@/chapters/02-Takeoff";
 import { Climb } from "@/chapters/03-Climb";
 import { Cruise } from "@/chapters/04-Cruise";
 import { Ground } from "@/chapters/Ground";
+import { Manifest } from "@/chapters/05-Manifest";
 import { StandIns } from "@/chapters/Stand-ins";
 import { TopBar } from "@/motion/TopBar";
 
@@ -17,6 +18,7 @@ export default function Page() {
         </Ground>
         <Climb />
         <Cruise />
+        <Manifest />
         <StandIns />
       </main>
     </>

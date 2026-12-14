@@ -10,6 +10,7 @@ import "@/motion/motion.css";
 import "@/chapters/takeoff.css";
 import "@/chapters/climb.css";
 import "@/chapters/cruise.css";
+import "@/chapters/manifest.css";
 
 const bigShoulders = localFont({
   src: "../fonts/BigShouldersDisplay-Variable.woff2",

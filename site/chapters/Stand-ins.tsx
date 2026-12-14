@@ -9,10 +9,8 @@ import {
   type ChapterId,
   hackathons,
   landing,
-  mlProjects,
   offDuty,
   person,
-  projects,
   skills,
 } from "@/content/profile";
 
@@ -59,42 +57,6 @@ function Meta({ children }: { children: React.ReactNode }) {
 export function StandIns() {
   return (
     <>
-      <Chapter id="manifest" tone="cloud" title="The manifest">
-        {projects.map((p) => (
-          <article key={p.id} className="flex flex-col gap-2 border-t border-ink/15 pt-5">
-            <h3 className="font-display text-[2rem] leading-none font-[800] text-ink uppercase">{p.name}</h3>
-            <Meta>
-              {p.when}, {p.stack.join(", ")}
-            </Meta>
-            <p>{p.summary}</p>
-            <ul className="list-disc pl-5">
-              {p.proof.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <p className="flex flex-wrap gap-x-5">
-              {p.links.map((l) => (
-                <a key={l.href} className="link font-medium text-taxi" href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </p>
-          </article>
-        ))}
-        <article className="flex flex-col gap-2 border-t border-ink/15 pt-5">
-          <h3 className="text-[1.25rem] font-medium text-ink">{mlProjects.name}</h3>
-          <Meta>{mlProjects.stack.join(", ")}</Meta>
-          <p>{mlProjects.proof}</p>
-          <p className="flex flex-wrap gap-x-5">
-            {mlProjects.links.map((l) => (
-              <a key={l.href} className="link font-medium text-taxi" href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </p>
-        </article>
-      </Chapter>
-
       <Chapter id="stopovers" tone="midnight" title="Stopovers">
         {hackathons.map((h) => (
           <div key={h.id} className="flex flex-col gap-2 border-t border-cloud/15 pt-5">
