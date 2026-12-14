@@ -1,0 +1,111 @@
+/* Departures board layout. Tile size follows the board's own width (container units),
+   so the board fills the screen exactly at every width with no overflow. */
+
+.board {
+  container-type: inline-size;
+  --board-pad: clamp(0.75rem, 2vw, 1.5rem);
+  --col-gap: 1.1;
+  /* 37 tiles at 0.88em, 3 column gaps */
+  --flap-size: min(2.6rem, calc((100cqi - 2 * var(--board-pad)) / 35.6));
+}
+
+.board-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  align-items: center;
+  column-gap: calc(var(--flap-size) * var(--col-gap));
+  padding-block: max(0.625rem, calc(var(--flap-size) * 0.32));
+}
+
+.board-rows > .board-row + .board-row {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.board-cols {
+  padding-block: 0 0.5rem;
+}
+
+.cell {
+  display: block;
+  line-height: 1;
+}
+.cell .flap {
+  font-size: var(--flap-size);
+}
+.board .cell-time { width: calc(var(--flap-size) * 0.88 * 8 - var(--flap-size) * 0.08); }
+.board .cell-flight { width: calc(var(--flap-size) * 0.88 * 8 - var(--flap-size) * 0.08); }
+.board .cell-destination { width: calc(var(--flap-size) * 0.88 * 12 - var(--flap-size) * 0.08); }
+.board .cell-status { width: calc(var(--flap-size) * 0.88 * 9 - var(--flap-size) * 0.08); }
+
+.tone-departed .cell-status .flap,
+.tone-departed .cell-time .flap {
+  --flap-ink: var(--color-cloud-dim);
+}
+.tone-boarding .cell-status .flap {
+  --flap-ink: var(--color-taxi-night);
+}
+
+/* AA21: the taxiway blue sweep lands with the last flap */
+.tone-boarding::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px calc(var(--board-pad) * -0.5);
+  border-radius: 0.5rem;
+  background: var(--color-taxi);
+  clip-path: inset(0 100% 0 0 round 0.5rem);
+  transition: clip-path 300ms var(--ease-enter);
+}
+.tone-boarding.is-boarding::before {
+  clip-path: inset(0 0 0 0 round 0.5rem);
+}
+.tone-boarding.is-boarding .cell-status .flap {
+  --flap-ink: var(--color-cloud);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tone-boarding::before {
+    transition: none;
+  }
+}
+
+/* Phones and narrow windows: each flight takes two lines */
+@container (max-width: 600px) {
+  .board-grid {
+    --flap-size: min(1.6rem, calc((100cqi - 2 * var(--board-pad)) / 18.8));
+  }
+  .board-cols {
+    display: none;
+  }
+  .board-row {
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "flight status"
+      "time destination";
+    row-gap: calc(var(--flap-size) * 0.22);
+    padding-block: max(0.75rem, calc(var(--flap-size) * 0.45));
+  }
+  .board-row .cell-flight { grid-area: flight; }
+  .board-row .cell-status { grid-area: status; justify-self: end; }
+  .board-row .cell-time { grid-area: time; }
+  .board-row .cell-destination { grid-area: destination; justify-self: end; }
+  .board-row .cell-status,
+  .board-row .cell-destination {
+    width: auto;
+  }
+}
+
+/* Scripts off: the AA21 row is already boarding */
+html:not(.js) .tone-boarding::before {
+  clip-path: inset(0 0 0 0 round 0.5rem);
+}
+html:not(.js) .tone-boarding .cell-status .flap {
+  --flap-ink: var(--color-cloud);
+}

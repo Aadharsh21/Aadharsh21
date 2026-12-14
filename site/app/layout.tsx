@@ -1,0 +1,79 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { person } from "@/content/profile";
+import { SmoothScroll } from "@/motion/SmoothScroll";
+import "./globals.css";
+import "@/components/flap.css";
+import "@/components/board.css";
+
+const panchang = localFont({
+  src: "../fonts/Panchang-Variable.woff2",
+  variable: "--font-panchang",
+  weight: "200 800",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const switzer = localFont({
+  src: [
+    { path: "../fonts/Switzer-400.woff2", weight: "400" },
+    { path: "../fonts/Switzer-500.woff2", weight: "500" },
+    { path: "../fonts/Switzer-600.woff2", weight: "600" },
+  ],
+  variable: "--font-switzer",
+  display: "swap",
+});
+
+const departure = localFont({
+  src: "../fonts/DepartureMono-Regular.woff2",
+  variable: "--font-departure",
+  weight: "400",
+  display: "swap",
+});
+
+const description = `${person.intro} ${person.availability}`;
+
+export const metadata: Metadata = {
+  title: `${person.name}, Flight AA21`,
+  description,
+  authors: [{ name: person.name, url: person.links.github }],
+  creator: person.name,
+  publisher: person.name,
+  generator: null,
+  openGraph: {
+    title: `${person.name}, Flight AA21`,
+    description,
+    type: "website",
+    siteName: "Flight AA21",
+  },
+  twitter: { card: "summary_large_image", title: `${person.name}, Flight AA21`, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05070d",
+  colorScheme: "dark",
+};
+
+// Runs before first paint: marks JS as on so intro pieces wait for their cue.
+// If the app never hydrates, the mark comes off and everything shows as plain HTML.
+const bootScript = `document.documentElement.classList.add('js');setTimeout(function(){if(!window.__aa21)document.documentElement.classList.remove('js')},3500);`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${panchang.variable} ${switzer.variable} ${departure.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body>
+        <a
+          href="#landing"
+          className="skip-link fixed top-3 left-3 z-[60] rounded-full bg-taxi px-4 py-3 text-cloud"
+        >
+          Skip to contact
+        </a>
+        <SmoothScroll />
+        {children}
+      </body>
+    </html>
+  );
+}

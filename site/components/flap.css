@@ -1,0 +1,98 @@
+/* Split-flap tiles. Mechanics adapted from React Bits SplitFlapText (MIT + Commons Clause), restyled for AA21. */
+
+.flap {
+  display: inline-flex;
+  gap: var(--flap-gap, 0.08em);
+  font-family: var(--font-mono);
+  font-size: var(--flap-size, 2rem);
+  line-height: 1;
+  white-space: pre;
+  user-select: none;
+  color: var(--flap-ink, var(--color-cloud));
+}
+
+.flap-tile {
+  position: relative;
+  flex: none;
+  width: 0.8em;
+  height: 1.14em;
+  border-radius: 0.09em;
+  background: var(--color-tile);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-cloud) 7%, transparent),
+    0 0.06em 0.12em rgb(0 0 0 / 0.45);
+  isolation: isolate;
+  /* A flip never changes the tile's size, so keep its layout and paint to itself */
+  contain: strict;
+}
+
+/* The hinge line across the middle of every tile */
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: rgb(0 0 0 / 0.7);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-cloud) 6%, transparent);
+  pointer-events: none;
+}
+
+.flap-half,
+.flap-leaf {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background: var(--color-tile);
+}
+.flap-half--top,
+.flap-leaf--front {
+  top: 0;
+  border-radius: 0.09em 0.09em 0 0;
+}
+.flap-half--bottom,
+.flap-leaf--back {
+  bottom: 0;
+  border-radius: 0 0 0.09em 0.09em;
+  background: color-mix(in oklab, var(--color-tile) 90%, black);
+}
+
+.flap-char {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Departure Mono sits slightly high; nudge to optical center */
+  padding-top: 0.04em;
+}
+.flap-half--top .flap-char,
+.flap-leaf--front .flap-char {
+  top: 0;
+}
+.flap-half--bottom .flap-char,
+.flap-leaf--back .flap-char {
+  bottom: 0;
+}
+
+.flap-leaf {
+  z-index: 6;
+  transform: scaleY(0);
+}
+.flap-leaf--front {
+  transform-origin: center bottom;
+}
+.flap-leaf--back {
+  transform-origin: center top;
+}
+
+/* Before the opening cascade starts, tiles are blank (the board is "waiting"). */
+html.js [data-board="waiting"] .flap-char {
+  visibility: hidden;
+}
