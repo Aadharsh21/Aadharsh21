@@ -1,0 +1,477 @@
+/* Chapter 4: cruise over Tempe. Ink on sky from here. */
+
+.cruise {
+  position: relative;
+  color: var(--color-ink);
+  /* the daylight is painted by the section itself, so ink text never depends on the sky layer */
+  background: linear-gradient(to bottom, var(--color-sky), color-mix(in oklab, var(--color-sky) 82%, var(--color-cloud)));
+}
+
+/* The punch-through stage. Default (no scenes) is its last frame: blue sky over the cloud tops. */
+.cr-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.cr-tops {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46%;
+  /* the cloud sea thins out at the bottom so the sky below has no seam */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+.cr-night {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--color-midnight);
+}
+.cr-under {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 70%;
+}
+.cr-white {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--color-cloud);
+}
+.cr-wisps {
+  position: absolute;
+  inset: -20% 0;
+  width: 100%;
+  height: 140%;
+}
+.cr-trail {
+  position: absolute;
+  left: 50%;
+  margin-left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  display: none;
+  background: linear-gradient(to top, transparent, var(--color-cloud) 70%, #fff);
+  transform-origin: 50% 100%;
+}
+.cr-hero {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(var(--bar-h) + clamp(1.5rem, 8svh, 5rem));
+}
+.cr-title {
+  font-weight: 800;
+  font-size: min(clamp(3.5rem, 11vw, 9rem), 17vw, 16svh);
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.cr-sub {
+  margin-top: 1.25rem;
+  max-width: 34ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+html.scenes .cruise .cr-night,
+html.scenes .cruise .cr-white,
+html.scenes .cruise .cr-trail {
+  display: block;
+}
+
+/* Body: coursework, the Boeing trace, under the hood */
+.cr-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 12vh, 8rem);
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 6rem) var(--gutter) clamp(5rem, 14vh, 9rem);
+}
+.cr-h3 {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.cr-meta {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  color: color-mix(in oklab, var(--color-ink) 82%, var(--color-taxi));
+}
+.cr-code {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.cr-lede {
+  max-width: 60ch;
+}
+
+/* Coursework as a flight log */
+.cr-courses {
+  display: grid;
+  gap: 2rem;
+}
+.cr-log {
+  display: grid;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.cr-log-row {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.cr-log-row dt {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+}
+.cr-log-row ul {
+  display: grid;
+  gap: 0.35rem 2rem;
+}
+.cr-log-row li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+@media (min-width: 900px) {
+  .cr-courses {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+  .cr-log-row {
+    grid-template-columns: 15rem 1fr;
+  }
+  .cr-log-row ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Boeing capstone */
+.cr-boeing {
+  display: grid;
+  gap: 2.5rem;
+}
+.cr-boeing-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 60ch;
+}
+@media (min-width: 1000px) {
+  .cr-boeing {
+    grid-template-columns: 5fr 4fr 3fr;
+    align-items: start;
+  }
+}
+.tr-flow {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--color-cloud);
+  box-shadow: 0 1.25rem 2.5rem color-mix(in oklab, var(--color-ink) 16%, transparent);
+}
+.tr-svg {
+  position: absolute;
+  left: 1rem;
+  top: 1.5rem;
+  width: 40px;
+  height: calc(100% - 6.5rem);
+  overflow: visible;
+}
+#tr-line {
+  fill: none;
+  stroke: var(--color-taxi);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.tr-nodes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.tr-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 3rem;
+  min-height: 2.5rem;
+  justify-content: center;
+}
+.tr-dot {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.55rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--color-ink) 30%, transparent);
+  background: var(--color-cloud);
+  transition:
+    background-color 200ms var(--ease-enter),
+    border-color 200ms var(--ease-enter),
+    transform 200ms var(--ease-enter);
+}
+.tr-node[data-lit="true"] .tr-dot {
+  border-color: var(--color-taxi);
+  background: var(--color-taxi);
+  transform: scale(1.1);
+}
+.tr-title {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+.tr-note {
+  font-size: 0.9375rem;
+  color: color-mix(in oklab, var(--color-ink) 72%, var(--color-cloud));
+}
+.tr-check {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed color-mix(in oklab, var(--color-ink) 30%, transparent);
+  font-size: 0.9375rem;
+  color: color-mix(in oklab, var(--color-ink) 72%, var(--color-cloud));
+  transition:
+    border-color 240ms ease,
+    color 240ms ease;
+}
+.tr-check[data-lit="true"] {
+  border-color: var(--color-taxi);
+  color: var(--color-ink);
+}
+
+/* tracegate */
+.tg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-cloud);
+}
+.tg-title {
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.tg-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tg-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+  font-size: 0.9375rem;
+}
+.tg-verdict {
+  font-family: var(--font-data);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.tg-rows li[data-ok="true"] .tg-verdict {
+  color: var(--color-taxi);
+}
+.tg-rows li[data-ok="false"] .tg-verdict {
+  color: var(--color-ink);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.tg-link {
+  align-self: flex-start;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  color: var(--color-taxi);
+}
+
+/* Under the hood */
+.cr-systems {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.cr-diagrams {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+@media (min-width: 1000px) {
+  .dg-card {
+    grid-template-columns: 4fr 8fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2rem 2.5rem;
+  }
+  .dg-dht figcaption {
+    order: 2;
+  }
+  .dg-dht {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+.dg-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--color-cloud);
+  box-shadow: 0 1.25rem 2.5rem color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+.dg-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+.dg-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.dg-text {
+  flex-basis: 100%;
+  max-width: 60ch;
+  font-size: 1rem;
+  color: color-mix(in oklab, var(--color-ink) 80%, var(--color-cloud));
+}
+
+/* Diagram drawing */
+.dg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-data);
+}
+.dg text {
+  text-anchor: middle;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  fill: var(--color-ink);
+}
+.dg .dg-left {
+  text-anchor: start;
+}
+.dg .dg-right {
+  text-anchor: end;
+}
+.dg .dg-caption {
+  font-size: 12px;
+  fill: color-mix(in oklab, var(--color-ink) 62%, var(--color-cloud));
+}
+.dg .dg-count {
+  font-size: 22px;
+  fill: var(--color-taxi);
+}
+.dg-node rect,
+.dg-buffer rect,
+.pt-node rect,
+.pt-tokens rect {
+  fill: #fff;
+  stroke: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  stroke-width: 1.5;
+}
+.dg-wire {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-ink) 34%, transparent);
+  stroke-width: 1.5;
+}
+.pc-item {
+  fill: var(--color-taxi);
+}
+.dg-server rect {
+  fill: color-mix(in oklab, var(--color-sky) 14%, var(--color-cloud));
+  stroke: color-mix(in oklab, var(--color-ink) 16%, transparent);
+  stroke-width: 1.5;
+}
+.dht-peer circle {
+  fill: #fff;
+  stroke: color-mix(in oklab, var(--color-ink) 30%, transparent);
+  stroke-width: 1.5;
+  transition: fill 200ms ease;
+}
+.dht-peer[data-on="true"] circle {
+  fill: color-mix(in oklab, var(--color-taxi) 18%, #fff);
+  stroke: var(--color-taxi);
+}
+.dht-msg {
+  fill: var(--color-taxi);
+}
+.dg .dht-msg-t {
+  fill: var(--color-cloud);
+  font-size: 12px;
+}
+.pt-node rect {
+  fill: #fff;
+}
+.dg .pt-type {
+  text-anchor: start;
+  font-size: 12px;
+  fill: var(--color-taxi);
+}
+
+/* Producer-consumer: wide layout from tablets up, tall layout on phones */
+.dg-pc-t {
+  display: none;
+}
+@media (max-width: 640px) {
+  .dg-pc-w {
+    display: none;
+  }
+  .dg-pc-t {
+    display: block;
+    max-width: 22rem;
+    margin: 0 auto;
+  }
+  .dg-pc-t text {
+    font-size: 14px;
+  }
+  .dg-pt text {
+    font-size: 17px;
+  }
+  .dg-pt .pt-type {
+    font-size: 15px;
+  }
+}
+
+.dg-dht .dg {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+@media (max-width: 640px) {
+  .dg-card {
+    padding: 1.25rem 1rem;
+  }
+}

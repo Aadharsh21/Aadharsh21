@@ -1,6 +1,7 @@
 import { Departures } from "@/chapters/01-Departures";
 import { Takeoff } from "@/chapters/02-Takeoff";
 import { Climb } from "@/chapters/03-Climb";
+import { Cruise } from "@/chapters/04-Cruise";
 import { Ground } from "@/chapters/Ground";
 import { StandIns } from "@/chapters/Stand-ins";
 import { TopBar } from "@/motion/TopBar";
@@ -15,6 +16,7 @@ export default function Page() {
           <Takeoff />
         </Ground>
         <Climb />
+        <Cruise />
         <StandIns />
       </main>
     </>

@@ -87,6 +87,7 @@ export function Ground({ children }: { children: React.ReactNode }) {
             // Pin once the whole opening has been seen: on short screens that is after a short scroll.
             start: "bottom bottom",
             end: "+=300%",
+            refreshPriority: 30,
             pin: true,
             scrub: 0.6,
             invalidateOnRefresh: true,
@@ -151,6 +152,7 @@ export function Ground({ children }: { children: React.ReactNode }) {
         return () => hero.removeEventListener("focusin", onFocus);
       }, el);
 
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
       cleanup = () => ctx.revert();
     });

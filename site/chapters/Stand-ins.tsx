@@ -5,10 +5,8 @@
  */
 
 import {
-  capstone,
   chapterAttrs,
   type ChapterId,
-  education,
   hackathons,
   landing,
   mlProjects,
@@ -16,7 +14,6 @@ import {
   person,
   projects,
   skills,
-  systems,
 } from "@/content/profile";
 
 // Stand-ins keep their own background until their scenes are built; the sky engine
@@ -62,41 +59,6 @@ function Meta({ children }: { children: React.ReactNode }) {
 export function StandIns() {
   return (
     <>
-      <Chapter id="cruise" tone="day" title={`${education.school}`}>
-        <p className="text-[1.25rem] text-ink">
-          {education.degree}, {education.when}.
-        </p>
-        <div className="flex flex-col gap-2 border-t border-ink/20 pt-5">
-          <h3 className="text-[1.25rem] font-medium text-ink">{capstone.heading}</h3>
-          <Meta>{capstone.when}</Meta>
-          <p>{capstone.text}</p>
-          <p>{capstone.mine}</p>
-          <p>
-            <a className="link font-medium text-ink" href={capstone.tool.href}>
-              {capstone.tool.name}
-            </a>
-            : {capstone.tool.text}
-          </p>
-        </div>
-        <ul className="flex flex-col gap-4 border-t border-ink/20 pt-5">
-          {systems.map((s) => (
-            <li key={s.id}>
-              <h3 className="text-[1.125rem] font-medium text-ink">{s.title}</h3>
-              <Meta>{s.course}</Meta>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ul>
-        <dl className="grid gap-4 border-t border-ink/20 pt-5">
-          {education.coursework.map((g) => (
-            <div key={g.group}>
-              <dt className="font-medium text-ink">{g.group}</dt>
-              <dd>{g.courses.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </Chapter>
-
       <Chapter id="manifest" tone="cloud" title="The manifest">
         {projects.map((p) => (
           <article key={p.id} className="flex flex-col gap-2 border-t border-ink/15 pt-5">

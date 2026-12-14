@@ -101,7 +101,9 @@ export function FlightDirector() {
     update();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
+    window.addEventListener("aa:sky", request);
     return () => {
+      window.removeEventListener("aa:sky", request);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
       if (frame) cancelAnimationFrame(frame);
