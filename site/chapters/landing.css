@@ -126,7 +126,6 @@
 @media (min-width: 1024px) {
   .ld-contact {
     grid-template-columns: 7fr 5fr;
-    min-height: min(100svh, 52rem);
   }
 }
 .ld-title {

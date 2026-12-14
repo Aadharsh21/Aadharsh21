@@ -173,7 +173,7 @@ export function LandingScene() {
             trigger: stage,
             pin: true,
             start: "top top",
-            end: "+=120%",
+            end: "+=90%",
             scrub: 0.5,
             animation: tl,
             refreshPriority: 1,

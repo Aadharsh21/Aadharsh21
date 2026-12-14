@@ -9,12 +9,12 @@
   background: linear-gradient(
       to bottom,
       var(--color-cloud),
-      color-mix(in oklab, var(--color-sky) 60%, var(--color-cloud)) 14svh,
-      color-mix(in oklab, var(--color-sky) 45%, var(--color-midnight)) 30svh,
-      var(--color-midnight) 46svh
+      color-mix(in oklab, var(--color-sky) 60%, var(--color-cloud)) 9svh,
+      color-mix(in oklab, var(--color-sky) 45%, var(--color-midnight)) 19svh,
+      var(--color-midnight) 30svh
     )
     var(--color-midnight);
-  padding: 46svh var(--gutter) clamp(5rem, 14vh, 9rem);
+  padding: 30svh var(--gutter) clamp(5rem, 14vh, 9rem);
 }
 
 .st-inner {
