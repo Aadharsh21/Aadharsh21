@@ -1,0 +1,340 @@
+/* Chapter 9: landing. Night, a runway, the arrivals board, contact. */
+
+.landing {
+  position: relative;
+  background: var(--color-night);
+  color: var(--color-cloud);
+}
+
+/* The stage. Default (no scene) is the finished frame: the jet on the runway. */
+.ld-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.ld-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--color-night) 0%,
+    color-mix(in oklab, var(--color-midnight) 80%, var(--color-night)) 38%,
+    color-mix(in oklab, var(--color-midnight) 70%, var(--color-sky)) 56%,
+    var(--color-night) 57%,
+    var(--color-night) 100%
+  );
+}
+.ld-drawn {
+  position: absolute;
+  inset: 0;
+}
+.ld-runway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+}
+.ld-rw {
+  fill: color-mix(in oklab, var(--color-night) 70%, var(--color-midnight));
+}
+.ld-rw-center {
+  stroke: color-mix(in oklab, var(--color-cloud) 55%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 8;
+}
+.ld-rw-light {
+  fill: var(--color-cloud);
+}
+.ld-drawn-jet {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: min(48vw, 26rem);
+  margin-left: calc(min(48vw, 26rem) / -2);
+  transform-origin: 50% 100%;
+}
+.ld-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.landing.ld-3d .ld-canvas {
+  display: block;
+}
+.landing.ld-3d .ld-drawn {
+  display: none;
+}
+/* with the 3D scene the ground is drawn in 3D and fogs into this sky, so no painted horizon */
+.landing.ld-3d .ld-sky {
+  background: linear-gradient(to bottom, var(--color-night), #0a1530 60%);
+}
+
+/* The arrivals board */
+.ld-board {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--bar-h) + clamp(1rem, 4vh, 2.5rem));
+  left: 50%;
+  width: min(44rem, 100% - 2 * var(--gutter));
+  margin-left: calc(min(44rem, 100% - 2 * var(--gutter)) / -2);
+}
+.ld-board-head {
+  padding: 0.85rem var(--board-pad);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.ld-board-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: min(clamp(1.25rem, 1.8vw, 1.5rem), 7vw);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ld-board-icon {
+  width: 1.1em;
+  height: 1.1em;
+  rotate: 135deg;
+  color: var(--color-taxi-night);
+}
+.ld-board-grid {
+  padding: 0.75rem var(--board-pad) calc(var(--board-pad) * 0.75);
+}
+.ld-board-col {
+  font-family: var(--font-data);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--color-cloud-faint);
+}
+
+/* Contact */
+.ld-contact {
+  max-width: 84rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  align-items: center;
+  padding: clamp(4rem, 12vh, 8rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  scroll-margin-top: var(--bar-h);
+}
+@media (min-width: 1024px) {
+  .ld-contact {
+    grid-template-columns: 7fr 5fr;
+    min-height: min(100svh, 52rem);
+  }
+}
+.ld-title {
+  font-weight: 800;
+  font-size: min(clamp(3.25rem, 8vw, 7rem), 15vw);
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ld-text {
+  margin-top: 1.25rem;
+  max-width: 36ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--color-cloud-sky);
+}
+.ld-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+}
+.ld-email {
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-size: 1.125rem;
+}
+.ld-address {
+  flex-basis: 100%;
+  font-family: var(--font-data);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+  color: var(--color-cloud-dim);
+  overflow-wrap: anywhere;
+}
+.ld-links {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+  font-weight: 500;
+}
+
+/* Approach lights: a sequenced run toward the button. Each light flashes once every 2s. */
+.ld-approach {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.45rem, 1.4vw, 0.9rem);
+}
+.ld-light {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-cloud) 30%, var(--color-night));
+}
+.ld-lights-on .ld-light {
+  animation: ld-rabbit 2s linear infinite;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+@keyframes ld-rabbit {
+  0%,
+  14%,
+  100% {
+    background: color-mix(in oklab, var(--color-cloud) 30%, var(--color-night));
+    box-shadow: none;
+  }
+  4% {
+    background: var(--color-cloud);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-taxi-night) 35%, transparent);
+  }
+}
+
+/* The boarding pass */
+.ld-pass {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.7);
+}
+.ld-pass-main {
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.ld-pass-label {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-taxi) 72%, var(--color-ink));
+}
+.ld-pass-name {
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.ld-pass-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin-top: 0.75rem;
+}
+.ld-pass-grid dt {
+  font-size: 0.875rem;
+  color: color-mix(in oklab, var(--color-ink) 68%, var(--color-cloud));
+}
+.ld-pass-grid dd {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ld-stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: clamp(7.5rem, 13vw, 9.5rem);
+  padding: 1rem 0.9rem;
+  background: var(--color-taxi);
+  color: var(--color-cloud);
+  text-align: center;
+  transform-origin: 0% 0%;
+  transition:
+    transform 200ms var(--ease-enter),
+    background-color 160ms ease;
+}
+.ld-stub-perf {
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  border-left: 2px dashed color-mix(in oklab, var(--color-cloud) 70%, var(--color-taxi));
+}
+.ld-stub-text {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.ld-stub-sub {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--color-cloud);
+}
+.ld-stub:active {
+  transform: scale(0.97);
+}
+.ld-stub:focus-visible {
+  outline: 3px solid var(--color-taxi-night);
+  outline-offset: -5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-stub:hover {
+    transform: translate(4px, -2px) rotate(2deg);
+    background: color-mix(in oklab, var(--color-taxi) 84%, var(--color-ink));
+  }
+}
+.ld-side {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.ld-side .ld-pass {
+  justify-self: stretch;
+}
+
+.ld-footer {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 0.9375rem;
+  color: var(--color-cloud-faint);
+}
+.ld-footer .link {
+  color: var(--color-cloud-dim);
+}
+
+@media (max-width: 639px) {
+  .ld-drawn-jet {
+    width: 78vw;
+    margin-left: -39vw;
+    bottom: 10%;
+  }
+  .ld-approach {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-lights-on .ld-light {
+    animation: none;
+  }
+  .ld-light:last-child {
+    background: var(--color-cloud);
+  }
+  .ld-stub {
+    transition: none;
+  }
+}

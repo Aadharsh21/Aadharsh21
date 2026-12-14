@@ -7,7 +7,7 @@ import { Manifest } from "@/chapters/05-Manifest";
 import { Stopovers } from "@/chapters/06-Stopovers";
 import { Skills } from "@/chapters/07-Skills";
 import { Cabin } from "@/chapters/08-Cabin";
-import { StandIns } from "@/chapters/Stand-ins";
+import { Landing } from "@/chapters/09-Landing";
 import { TopBar } from "@/motion/TopBar";
 
 export default function Page() {
@@ -25,7 +25,7 @@ export default function Page() {
         <Stopovers />
         <Skills />
         <Cabin />
-        <StandIns />
+        <Landing />
       </main>
     </>
   );

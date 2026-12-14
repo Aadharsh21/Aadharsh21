@@ -14,6 +14,7 @@ import "@/chapters/manifest.css";
 import "@/chapters/stopovers.css";
 import "@/chapters/skills.css";
 import "@/chapters/cabin.css";
+import "@/chapters/landing.css";
 
 const bigShoulders = localFont({
   src: "../fonts/BigShouldersDisplay-Variable.woff2",
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a
-          href="#landing"
+          href="#contact"
           className="skip-link fixed top-3 left-3 z-[60] rounded-full bg-taxi px-4 py-3 text-cloud"
         >
           Skip to contact
