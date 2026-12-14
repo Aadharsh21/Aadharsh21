@@ -61,7 +61,7 @@ export function Stopovers() {
 
         <div className="st-page" data-page>
           <div className="st-page-top" aria-hidden="true">
-            <span>Visas</span>
+            <span>Entries</span>
             <span>Fall 2026</span>
           </div>
           <ul className="st-stamps">
