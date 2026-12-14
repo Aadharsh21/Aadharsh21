@@ -53,11 +53,34 @@ export function whenIntent(fallbackMs = 3000): Promise<void> {
   });
 }
 
+/**
+ * Content that opens in place ("See all courses", a tool's "used in" line) makes the page
+ * taller, which would leave every pinned scene below it measuring from the old layout.
+ * When the page height changes and settles, the scenes re-measure. A refresh that itself
+ * changes nothing does not trigger another.
+ */
+function watchHeight(st: GsapModule["ScrollTrigger"]) {
+  let last = document.body.scrollHeight;
+  let t = 0;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(t);
+    t = window.setTimeout(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      st.refresh();
+      last = document.body.scrollHeight;
+    }, 160);
+  });
+  ro.observe(document.body);
+  st.addEventListener("refresh", () => (last = document.body.scrollHeight));
+}
+
 export function loadGsap(): Promise<GsapModule> {
   if (!loading) {
     loading = whenIntent().then(() => import("./gsap")).then((m) => {
       m.registerGsap();
       m.ScrollTrigger.config({ ignoreMobileResize: true });
+      watchHeight(m.ScrollTrigger);
       return m;
     });
   }

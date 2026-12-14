@@ -208,3 +208,28 @@ li {
     scroll-behavior: auto !important;
   }
 }
+
+/* Grid and flex children may shrink below their content, so large text wraps instead of clipping */
+.cr-body > *,
+.pm-item > *,
+.st-inner > *,
+.sk-inner > *,
+.cb-inner > *,
+.ld-contact > *,
+.rx > *,
+.wk > *,
+.mg > *,
+.sk-card-top > *,
+.sk-groups > *,
+.cb-body > * {
+  min-width: 0;
+}
+.mg-bar,
+.sz-bar,
+.kp-bar,
+.cb-bar {
+  flex-wrap: wrap;
+}
+.sk-tool {
+  overflow-wrap: anywhere;
+}
