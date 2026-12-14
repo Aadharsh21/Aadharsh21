@@ -43,7 +43,7 @@ function Chapter({
       <div className="mx-auto grid max-w-[80rem] gap-10 lg:grid-cols-12">
         <h2
           id={`${id}-h`}
-          className={`min-w-0 font-display text-[min(clamp(1.75rem,4vw,3.25rem),9vw)] leading-[1.02] font-[700] tracking-[-0.015em] text-balance lg:col-span-5 ${dark ? "text-cloud" : "text-ink"}`}
+          className={`min-w-0 font-display text-[min(clamp(2.5rem,5.5vw,4.5rem),12vw)] leading-[0.92] font-[800] uppercase text-balance lg:col-span-5 ${dark ? "text-cloud" : "text-ink"}`}
         >
           {title}
         </h2>
@@ -117,7 +117,7 @@ export function StandIns() {
       <Chapter id="manifest" tone="cloud" title="The manifest">
         {projects.map((p) => (
           <article key={p.id} className="flex flex-col gap-2 border-t border-ink/15 pt-5">
-            <h3 className="font-display text-[1.5rem] font-[650] text-ink">{p.name}</h3>
+            <h3 className="font-display text-[2rem] leading-none font-[800] text-ink uppercase">{p.name}</h3>
             <Meta>
               {p.when}, {p.stack.join(", ")}
             </Meta>
@@ -223,7 +223,7 @@ export function StandIns() {
           <a className="link text-cloud" href={person.links.github}>
             GitHub
           </a>
-          <span className="font-mono text-[0.9375rem] break-all">{person.email}</span>
+          <span className="font-data text-[1rem] break-all">{person.email}</span>
         </p>
       </Chapter>
 

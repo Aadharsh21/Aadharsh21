@@ -34,12 +34,12 @@ export function Departures() {
     <section
       id="departures"
       aria-labelledby="name"
-      className="relative flex min-h-[100svh] flex-col bg-night px-[var(--gutter)] pt-[calc(var(--bar-h)+clamp(0.75rem,5vh,3.5rem))] pb-8"
+      className="relative flex min-h-[100svh] flex-col bg-night px-[var(--gutter)] pt-[calc(var(--bar-h)+clamp(0.5rem,3.5vh,3.5rem))] pb-8"
     >
       <div className="grid gap-x-12 gap-y-5 sm:gap-y-7 xl:grid-cols-12 xl:items-end">
         <h1
           id="name"
-          className="min-w-0 font-display text-[min(clamp(2.6rem,7.4vw,6rem),13vw)] leading-[0.94] font-[750] tracking-[-0.02em] text-cloud xl:col-span-8"
+          className="min-w-0 font-display text-[min(clamp(3.25rem,10vw,7rem),17vw,12svh)] leading-[0.86] font-[900] tracking-[0.005em] text-cloud uppercase xl:col-span-8"
         >
           {person.nameLines.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
@@ -65,7 +65,7 @@ export function Departures() {
         </div>
       </div>
 
-      <div className="mt-auto flex flex-col">
+      <div className="mt-auto flex flex-col pt-[clamp(1rem,3vh,3rem)]">
         <Board />
         <div className="intro-foot mt-4 flex items-center justify-between gap-4 text-[0.9375rem] text-cloud-faint">
           <a href="#takeoff" className="flex min-h-11 items-center gap-2 text-cloud-dim">
@@ -136,11 +136,11 @@ function Board() {
   return (
     <div ref={board} className="board rounded-[0.875rem] border border-hairline bg-panel" data-board="waiting">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-hairline px-[var(--board-pad)] py-3.5">
-        <h2 className="flex items-center gap-3 font-display text-[min(clamp(0.95rem,1.4vw,1.15rem),5.5vw)] font-[650] tracking-[0.06em] text-cloud uppercase">
+        <h2 className="flex items-center gap-3 font-display text-[min(clamp(1.25rem,1.8vw,1.5rem),7vw)] font-[800] tracking-[0.04em] text-cloud uppercase">
           <PlaneIcon className="size-[1.1em] rotate-45 text-taxi-night" />
           Departures
         </h2>
-        <p className="font-mono text-[0.8125rem] text-cloud-dim">
+        <p className="font-data text-[0.875rem] font-medium tracking-[0.04em] text-cloud-dim">
           <span className="hidden sm:inline">LOCAL TIME </span>
           <Clock />
         </p>
@@ -149,7 +149,7 @@ function Board() {
       <div className="board-grid px-[var(--board-pad)] pt-3 pb-[calc(var(--board-pad)*0.75)]">
         <div className="board-cols board-row" aria-hidden>
           {COLS.map((c) => (
-            <span key={c} className={`cell cell-${c} font-mono text-[0.75rem] text-cloud-faint`}>
+            <span key={c} className={`cell cell-${c} font-data text-[0.8125rem] font-medium tracking-[0.06em] text-cloud-faint`}>
               {boardColumns[c].label}
             </span>
           ))}

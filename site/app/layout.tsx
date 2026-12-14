@@ -6,12 +6,12 @@ import "./globals.css";
 import "@/components/flap.css";
 import "@/components/board.css";
 
-const panchang = localFont({
-  src: "../fonts/Panchang-Variable.woff2",
-  variable: "--font-panchang",
-  weight: "200 800",
+const bigShoulders = localFont({
+  src: "../fonts/BigShouldersDisplay-Variable.woff2",
+  variable: "--font-bigshoulders",
+  weight: "100 900",
   display: "swap",
-  adjustFontFallback: "Arial",
+  adjustFontFallback: false,
 });
 
 const switzer = localFont({
@@ -24,10 +24,12 @@ const switzer = localFont({
   display: "swap",
 });
 
-const departure = localFont({
-  src: "../fonts/DepartureMono-Regular.woff2",
-  variable: "--font-departure",
-  weight: "400",
+const barlow = localFont({
+  src: [
+    { path: "../fonts/BarlowSemiCondensed-500.woff2", weight: "500" },
+    { path: "../fonts/BarlowSemiCondensed-600.woff2", weight: "600" },
+  ],
+  variable: "--font-barlow",
   display: "swap",
 });
 
@@ -60,7 +62,7 @@ const bootScript = `document.documentElement.classList.add('js');setTimeout(func
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${panchang.variable} ${switzer.variable} ${departure.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bigShoulders.variable} ${switzer.variable} ${barlow.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

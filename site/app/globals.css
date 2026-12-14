@@ -18,9 +18,10 @@
   --color-panel: color-mix(in oklab, var(--color-midnight) 20%, var(--color-night));
   --color-tile: color-mix(in oklab, var(--color-midnight) 45%, #0d1018);
 
-  --font-display: var(--font-panchang), "Arial Black", sans-serif;
+  --font-display: var(--font-bigshoulders), "Arial Narrow", sans-serif;
   --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-departure), ui-monospace, monospace;
+  /* Flight data: the board, times, the status pill */
+  --font-data: var(--font-barlow), "Arial Narrow", sans-serif;
 
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);

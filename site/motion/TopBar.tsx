@@ -21,7 +21,7 @@ export function TopBar() {
       </a>
 
       <p
-        className="pill pointer-events-none absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-hairline bg-night/70 px-4 py-2 font-mono text-[0.8125rem] text-cloud-dim backdrop-blur-md sm:flex"
+        className="pill pointer-events-none absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-hairline bg-night/70 px-4 py-2 font-data text-[0.875rem] font-medium tracking-[0.05em] text-cloud-dim backdrop-blur-md sm:flex"
         aria-label="Aadharsh is at the gate in Madurai"
       >
         <span className="text-cloud">{person.flight}</span>
