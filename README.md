@@ -19,7 +19,10 @@ A Claude Code plugin that records repeated tasks, compiles them into typed, veri
 - 🛒 [Stealz](https://github.com/Aadharsh21/Stealz): price comparison site and Chrome extension ([gostealz.com](https://gostealz.com))
 - 📸 [Keepers](https://github.com/Aadharsh21/Keepers): photo culling app for photographers
 - 🤝 [WhoKnows](https://github.com/swadlabs/WhoKnows): agent-to-agent coordination, each teammate's AI agent finds who owns what (DevHacks)
-- 📊 [ML-Projects](https://github.com/Aadharsh21/ML-Projects): four ML projects rebuilt with honest evaluation, LightGBM and SHAP
+- 🎯 [Class Concierge](https://github.com/Aadharsh21/class-concierge): plan your ASU semester and get a text or call when a full class opens up (Cubbie skill, DevHacks)
+- 📊 [ML-Projects](https://github.com/Aadharsh21/ML-Projects): four ML projects (rain forecasting, card fraud, insurance costs, clustering) rebuilt with honest evaluation, LightGBM and SHAP
+- 🌐 [machine-learning-portfolio](https://github.com/Aadharsh21/machine-learning-portfolio): the [live site](https://aadharsh-ml-projects.netlify.app) where those models run in your browser, no server
+- ✅ [tracegate](https://github.com/Aadharsh21/tracegate): CLI and CI gate for requirements-to-test traceability, fails the build when a requirement has no test
 
 ---
 
