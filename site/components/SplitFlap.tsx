@@ -1,7 +1,7 @@
 /*
  * Split-flap tiles for the departures boards.
  * Tile anatomy and flip keyframes adapted from React Bits "SplitFlapText"
- * by David Haz (reactbits.dev), MIT + Commons Clause, restyled for Flight AA21.
+ * by David Haz (reactbits.dev), MIT + Commons Clause, restyled for this site.
  *
  * React renders the tiles once, with the real text, so the board reads with
  * scripts off and costs almost nothing to hydrate. The two moving leaves of

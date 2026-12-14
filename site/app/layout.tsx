@@ -34,19 +34,19 @@ const departure = localFont({
 const description = `${person.intro} ${person.availability}`;
 
 export const metadata: Metadata = {
-  title: `${person.name}, Flight AA21`,
+  title: person.name,
   description,
   authors: [{ name: person.name, url: person.links.github }],
   creator: person.name,
   publisher: person.name,
   generator: null,
   openGraph: {
-    title: `${person.name}, Flight AA21`,
+    title: person.name,
     description,
     type: "website",
-    siteName: "Flight AA21",
+    siteName: person.name,
   },
-  twitter: { card: "summary_large_image", title: `${person.name}, Flight AA21`, description },
+  twitter: { card: "summary_large_image", title: person.name, description },
 };
 
 export const viewport: Viewport = {

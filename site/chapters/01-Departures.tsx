@@ -14,7 +14,7 @@ const COLS: Col[] = ["time", "flight", "destination", "status"];
  * Name: lead, 0ms, 700ms masked rise (CSS, so it paints without waiting for scripts).
  * Board: second beat from 150ms. Rows 55, 45, 40, 35ms apart; columns sweep left to right,
  * so the cascade reads as a diagonal wave, not a queue.
- * AA21 row: taxiway blue sweep, 300ms, as its last flap lands.
+ * Boarding row (your flight): taxiway blue sweep, 300ms, as its last flap lands.
  * Buttons: 900ms, fade and 8px rise, 400ms. Top bar: fade only, with the name.
  * The sky and the intro line stay still.
  */
@@ -72,7 +72,7 @@ export function Departures() {
             <ArrowDownIcon className="size-4" />
             Scroll to board
           </a>
-          <span className="hidden text-right sm:block">AA21 leaves at your local time</span>
+          <span className="hidden text-right sm:block">Boarding at your local time</span>
         </div>
       </div>
     </section>
@@ -105,7 +105,7 @@ function Board() {
     if (!el) return;
     (window as unknown as { __aa21?: boolean }).__aa21 = true;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const departure = localClock(); // AA21 leaves when the visitor arrives
+    const departure = localClock(); // your flight leaves when the visitor arrives
     const aa21Row = el.querySelector<HTMLElement>(".tone-boarding");
     let aa21Settled = 0;
 

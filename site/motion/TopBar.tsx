@@ -13,16 +13,16 @@ export function TopBar() {
     >
       <a
         href="#departures"
-        className="flex min-h-11 items-center gap-2 font-mono text-[0.9375rem] text-cloud"
-        aria-label={`${person.flight}, back to the top`}
+        className="flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-cloud"
+        aria-label={`${person.nameLines[0]}, back to the top`}
       >
         <PlaneIcon className="size-4 -rotate-45 text-taxi-night" />
-        {person.flight}
+        {person.nameLines[0]}
       </a>
 
       <p
         className="pill pointer-events-none absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-hairline bg-night/70 px-4 py-2 font-mono text-[0.8125rem] text-cloud-dim backdrop-blur-md sm:flex"
-        aria-label="Flight AA21 is at the gate in Madurai"
+        aria-label="Aadharsh is at the gate in Madurai"
       >
         <span className="text-cloud">{person.flight}</span>
         <span aria-hidden className="size-1 rounded-full bg-cloud-faint" />

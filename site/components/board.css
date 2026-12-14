@@ -53,7 +53,7 @@
   --flap-ink: var(--color-taxi-night);
 }
 
-/* AA21: the taxiway blue sweep lands with the last flap */
+/* Your flight: the taxiway blue sweep lands with the last flap */
 .tone-boarding::before {
   content: "";
   position: absolute;
@@ -102,7 +102,7 @@
   }
 }
 
-/* Scripts off: the AA21 row is already boarding */
+/* Scripts off: your flight is already boarding */
 html:not(.js) .tone-boarding::before {
   clip-path: inset(0 0 0 0 round 0.5rem);
 }

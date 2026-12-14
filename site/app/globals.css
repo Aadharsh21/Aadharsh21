@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Flight AA21 tokens. Colors, type and timing live here and in motion/tokens.ts. */
+/* Site tokens. Colors, type and timing live here and in motion/tokens.ts. */
 @theme {
   --color-night: #05070d;
   --color-midnight: #0b1a3a;

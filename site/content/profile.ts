@@ -20,11 +20,11 @@ export const person = {
     href: "/Aadharsh_Arunn_Resume.pdf",
     fileName: "Aadharsh_Arunn_Resume.pdf",
   },
-  flight: "AA21",
+  flight: "AADHARSH",
   route: ["Madurai", "Dubai", "Tempe"],
 } as const;
 
-/** Departures board rows. Times are launch months; AA21 shows the visitor's own clock. */
+/** Departures board rows. Times are launch months; his own flight shows the visitor's own clock. */
 export type BoardRow = {
   id: string;
   time: string;
@@ -76,11 +76,11 @@ export const boardRows: BoardRow[] = [
   {
     id: "aa21",
     time: "NOW",
-    flight: "AA21",
+    flight: "AADHARSH",
     destination: "YOUR TEAM",
     status: "BOARDING",
     tone: "boarding",
-    spoken: "Flight AA21 to your team: boarding now. Full time from summer 2027.",
+    spoken: "Aadharsh to your team: boarding now. Full time from summer 2027.",
   },
 ];
 
