@@ -74,7 +74,7 @@ export function CruiseScene() {
               scrollTrigger: {
                 trigger: stage,
                 start: "top top",
-                end: "+=180%",
+                end: "+=100%",
                 refreshPriority: 10,
                 pin: true,
                 scrub: 0.6,

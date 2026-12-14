@@ -52,29 +52,43 @@ export function Cruise() {
       <div className="cr-body">
         <div className="cr-courses">
           <h3 className="cr-h3 font-display">Coursework</h3>
-          <dl className="cr-log">
-            {education.coursework.map((g) => (
-              <div key={g.group} className="cr-log-row">
-                <dt>{g.group}</dt>
-                <dd>
-                  <ul>
-                    {g.courses.map((c) => {
-                      const [code, ...rest] = c.split(" ");
-                      const num = rest.shift();
-                      return (
-                        <li key={c}>
-                          <span className="cr-code">
-                            {code} {num}
-                          </span>
-                          <span>{rest.join(" ")}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="cr-courses-body">
+            {/* One line per group keeps the chapter short; the full list opens on demand. */}
+            <dl className="cr-groups">
+              {education.coursework.map((g) => (
+                <div key={g.group} className="cr-group">
+                  <dt>{g.group}</dt>
+                  <dd className="cr-code">{g.courses.map((c) => c.split(" ").slice(0, 2).join(" ")).join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+            <details className="cr-all">
+              <summary>See all courses</summary>
+              <dl className="cr-log">
+                {education.coursework.map((g) => (
+                  <div key={g.group} className="cr-log-row">
+                    <dt>{g.group}</dt>
+                    <dd>
+                      <ul>
+                        {g.courses.map((c) => {
+                          const [code, ...rest] = c.split(" ");
+                          const num = rest.shift();
+                          return (
+                            <li key={c}>
+                              <span className="cr-code">
+                                {code} {num}
+                              </span>
+                              <span>{rest.join(" ")}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          </div>
         </div>
 
         <div className="cr-boeing">

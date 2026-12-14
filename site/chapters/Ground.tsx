@@ -86,7 +86,7 @@ export function Ground({ children }: { children: React.ReactNode }) {
             trigger: el,
             // Pin once the whole opening has been seen: on short screens that is after a short scroll.
             start: "bottom bottom",
-            end: "+=300%",
+            end: "+=150%",
             refreshPriority: 30,
             pin: true,
             scrub: 0.6,

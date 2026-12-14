@@ -133,7 +133,7 @@ export function ClimbScene() {
             scrollTrigger: {
               trigger: el,
               start: "top top",
-              end: "+=400%",
+              end: "+=200%",
               refreshPriority: 20,
               pin: true,
               scrub: 0.6,

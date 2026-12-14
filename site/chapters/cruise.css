@@ -159,7 +159,7 @@ html.scenes .cruise .cr-trail {
     align-items: start;
   }
   .cr-log-row {
-    grid-template-columns: 15rem 1fr;
+    grid-template-columns: 19rem 1fr;
   }
   .cr-log-row ul {
     grid-template-columns: 1fr;
@@ -474,4 +474,75 @@ html.scenes .cruise .cr-trail {
   .dg-card {
     padding: 1.25rem 1rem;
   }
+}
+
+/* Coursework at a glance: one line per group, the full log behind "See all courses" */
+.cr-courses-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.cr-groups {
+  display: grid;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.cr-group {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+.cr-group dt {
+  font-weight: 600;
+}
+.cr-group dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  .cr-group {
+    grid-template-columns: 19rem 1fr;
+    align-items: baseline;
+  }
+}
+.cr-all summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 30%, transparent);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    transform 120ms var(--ease-enter),
+    border-color 160ms ease;
+}
+.cr-all summary::-webkit-details-marker {
+  display: none;
+}
+.cr-all summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms var(--ease-enter);
+}
+.cr-all[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.cr-all summary:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cr-all summary:hover {
+    border-color: var(--color-ink);
+  }
+}
+.cr-all .cr-log {
+  margin-top: 1.25rem;
 }
