@@ -1,0 +1,246 @@
+/* Chapter 7: skills. Dawn into daylight, a crew license card. */
+
+.skills {
+  --sk-line: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --sk-quiet: color-mix(in oklab, var(--color-ink) 70%, var(--color-cloud));
+  position: relative;
+  color: var(--color-ink);
+  /* dawn: midnight lifts into daylight */
+  background: linear-gradient(
+      to bottom,
+      var(--color-midnight),
+      color-mix(in oklab, var(--color-sky) 55%, var(--color-midnight)) 18svh,
+      var(--color-sky) 36svh,
+      color-mix(in oklab, var(--color-sky) 70%, var(--color-cloud))
+    )
+    var(--color-sky);
+  padding: 40svh var(--gutter) clamp(5rem, 14vh, 9rem);
+}
+.sk-inner {
+  max-width: 84rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .sk-inner {
+    grid-template-columns: 4fr 8fr;
+  }
+  .sk-head {
+    position: sticky;
+    top: calc(var(--bar-h) + 3rem);
+  }
+}
+.sk-title {
+  font-weight: 800;
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.sk-lede {
+  margin-top: 1.25rem;
+  max-width: 30ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* The card */
+.sk-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2vw, 1.5rem) clamp(2.75rem, 5vw, 3.75rem);
+  background: color-mix(in oklab, var(--color-cloud) 70%, #fff);
+  box-shadow:
+    0 1px 2px rgb(7 10 18 / 0.06),
+    0 24px 60px -28px rgb(11 26 58 / 0.45);
+}
+.sk-rail {
+  position: absolute;
+  left: clamp(1.4rem, 2.6vw, 1.95rem);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(to bottom, transparent, var(--color-taxi) 6rem, var(--color-taxi) calc(100% - 4rem), transparent);
+  transform-origin: 50% 0;
+}
+.sk-card-top {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--sk-line);
+}
+.sk-label {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-taxi) 72%, var(--color-ink));
+}
+.sk-name {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.sk-holder {
+  color: var(--sk-quiet);
+}
+
+.sk-groups {
+  display: grid;
+}
+.sk-group {
+  position: relative;
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: 1px solid var(--sk-line);
+}
+.sk-group:last-child {
+  border-bottom: 0;
+}
+.sk-group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+/* the check sits on the rail */
+.sk-check {
+  position: absolute;
+  left: calc(-1 * clamp(2.75rem, 5vw, 3.75rem) + clamp(1.4rem, 2.6vw, 1.95rem) - 0.75rem);
+  top: 1.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+}
+.sk-check-ring {
+  fill: color-mix(in oklab, var(--color-cloud) 70%, #fff);
+  stroke: var(--color-taxi);
+  stroke-width: 1.75;
+}
+.sk-check-tick {
+  stroke: var(--color-taxi);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-group-name {
+  font-weight: 600;
+  font-size: 1.1875rem;
+}
+.sk-count {
+  margin-left: auto;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sk-quiet);
+}
+.sk-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sk-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.85rem 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  font-size: 1rem;
+  line-height: 1.1;
+}
+.sk-tool-btn {
+  border-color: color-mix(in oklab, var(--color-ink) 24%, transparent);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 120ms var(--ease-enter),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.sk-tool-btn:active {
+  transform: scale(0.97);
+}
+.sk-tool-btn[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-cloud);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sk-tool-btn:hover {
+    border-color: var(--color-taxi);
+  }
+}
+.sk-logo {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  fill: currentColor;
+}
+.sk-mono {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.15rem;
+  border-radius: 0.25rem;
+  background: var(--color-ink);
+  color: var(--color-cloud);
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.sk-tool-btn[aria-pressed="true"] .sk-mono {
+  background: var(--color-cloud);
+  color: var(--color-ink);
+}
+
+/* Where a tool was used: opens fast from the row, closes faster */
+.sk-use {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 120ms var(--ease-exit),
+    opacity 100ms ease;
+}
+.sk-use[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 240ms var(--ease-enter),
+    opacity 200ms ease;
+}
+.sk-use-inner {
+  overflow: hidden;
+}
+.sk-use-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-taxi) 8%, transparent);
+  font-size: 1rem;
+}
+.sk-use-line b {
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+.sk-use-line a {
+  font-weight: 500;
+  color: color-mix(in oklab, var(--color-taxi) 80%, var(--color-ink));
+}
+.sk-use:not([data-open]) .sk-use-line {
+  visibility: hidden;
+  transition: visibility 0s 120ms;
+}

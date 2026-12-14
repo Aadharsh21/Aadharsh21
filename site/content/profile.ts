@@ -15,6 +15,8 @@ export const person = {
     github: "https://github.com/Aadharsh21",
     linkedin: "https://www.linkedin.com/in/aadharsh-arunn",
     source: "https://github.com/Aadharsh21/Aadharsh21",
+    // Profile for now. A profile can't be embedded; the cabin embeds a playlist once he picks one.
+    spotify: "https://open.spotify.com/user/31jjfwe25fjgkwriluzgwtxiwvry",
   },
   resume: {
     href: "/Aadharsh_Arunn_Resume.pdf",
@@ -341,7 +343,7 @@ export const hackathons = [
         project: "Class Concierge",
         text: "Texts or calls you when an ASU class seat opens.",
         part: "Built with a teammate.",
-        href: "https://github.com/Aadharsh21/seatsnipe",
+        href: "https://github.com/Aadharsh21/class-concierge",
       },
     ],
     result: null,
@@ -408,6 +410,45 @@ export const skills = [
     items: ["Linux", "Kernel modules", "Embedded C", "FPGA", "Git/GitHub", "GitHub Actions CI", "Vitest", "Wireshark", "Vercel"],
   },
 ] as const;
+
+/**
+ * Where each tool was used, for the crew card's "tap a tool" detail. Only places that are on
+ * record: project stacks, the bank internship, the capstone and the coursework diagrams.
+ * A tool left out here shows on the card without a detail. href points to the chapter.
+ */
+type Use = { label: string; href?: string };
+const P = (id: string, label: string): Use => ({ label, href: `#p-${id}` });
+const BANK: Use = { label: "Bank of Sharjah", href: "#climb" };
+const BOEING: Use = { label: "Boeing capstone", href: "#cruise" };
+const SITE: Use = { label: "this site" };
+export const skillUse: Record<string, Use[]> = {
+  Python: [P("whoknows", "WhoKnows"), { label: "ML projects", href: "#pm-ml-h" }, { label: "tracegate", href: "#cruise" }],
+  TypeScript: [P("mutagate", "Mutagate"), P("reflex", "Reflex"), P("stealz", "Stealz"), P("keepers", "Keepers"), SITE],
+  C: [{ label: "CSE 330 kernel modules", href: "#cruise" }],
+  "C++": [{ label: "CSE 340 compiler", href: "#cruise" }],
+  SQL: [BANK, P("stealz", "Stealz")],
+  Verilog: [{ label: "ASU hardware courses" }],
+  "HTML/CSS": [P("stealz", "Stealz"), P("keepers", "Keepers"), SITE],
+  React: [P("stealz", "Stealz"), P("keepers", "Keepers"), SITE],
+  "Next.js": [P("stealz", "Stealz"), P("whoknows", "WhoKnows"), SITE],
+  "Node.js": [P("mutagate", "Mutagate"), P("reflex", "Reflex")],
+  PostgreSQL: [P("stealz", "Stealz")],
+  "SQL Server": [BANK],
+  Oracle: [BANK],
+  "Tailwind CSS": [SITE],
+  "Chrome extensions": [P("stealz", "Stealz")],
+  "Claude API": [P("mutagate", "Mutagate"), BOEING],
+  "AI agents": [P("whoknows", "WhoKnows")],
+  "scikit-learn": [{ label: "ML projects", href: "#pm-ml-h" }],
+  LightGBM: [{ label: "ML projects", href: "#pm-ml-h" }],
+  Linux: [{ label: "CSE 330 kernel modules", href: "#cruise" }, { label: "CSE 434 hash table", href: "#cruise" }],
+  "Kernel modules": [{ label: "CSE 330", href: "#cruise" }],
+  "Embedded C": [{ label: "ASU hardware courses" }],
+  FPGA: [{ label: "ASU hardware courses" }],
+  "Git/GitHub": [{ label: "Every project above" }],
+  "GitHub Actions CI": [P("mutagate", "Mutagate"), { label: "tracegate", href: "#cruise" }],
+  Vercel: [SITE],
+};
 
 export const offDuty = {
   music: {

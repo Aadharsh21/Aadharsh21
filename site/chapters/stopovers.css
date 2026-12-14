@@ -1,0 +1,326 @@
+/* Chapter 6: stopovers. Night, a passport page, four stamps. */
+
+.stopovers {
+  --paper: color-mix(in oklab, var(--color-cloud) 92%, var(--color-sky));
+  --stamp-ink: color-mix(in oklab, var(--color-midnight) 78%, var(--color-ink));
+  position: relative;
+  color: var(--color-cloud);
+  /* dusk: the cloud white of the manifest sets into midnight before the page */
+  background: linear-gradient(
+      to bottom,
+      var(--color-cloud),
+      color-mix(in oklab, var(--color-sky) 60%, var(--color-cloud)) 14svh,
+      color-mix(in oklab, var(--color-sky) 45%, var(--color-midnight)) 30svh,
+      var(--color-midnight) 46svh
+    )
+    var(--color-midnight);
+  padding: 46svh var(--gutter) clamp(5rem, 14vh, 9rem);
+}
+
+.st-inner {
+  max-width: 84rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .st-inner {
+    grid-template-columns: 4fr 8fr;
+    min-height: min(100svh - var(--bar-h), 52rem);
+  }
+}
+.st-title {
+  font-weight: 800;
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--color-cloud);
+}
+.st-lede {
+  margin-top: 1.25rem;
+  max-width: 30ch;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--color-cloud-sky);
+}
+
+/* The passport page */
+.st-page {
+  position: relative;
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  /* plain passport paper with a faint watermark of the plane, like a security print */
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%235aa9ff'%20fill-opacity='0.13'%20d='M12%201.8c.86%200%201.5%201.05%201.5%202.3v4.75l7.9%204.55v2.05l-7.9-2.3v4.6l2.3%201.7v1.75L12%2020.15%208.2%2021.2v-1.75l2.3-1.7v-4.6l-7.9%202.3v-2.05l7.9-4.55V4.1c0-1.25.64-2.3%201.5-2.3Z'/%3E%3C/svg%3E") no-repeat right -6% bottom -14% / 46% auto, var(--paper);
+  color: var(--stamp-ink);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.5) inset,
+    0 24px 60px -24px rgb(0 0 0 / 0.6);
+}
+.st-page-top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+  border-bottom: 1px solid color-mix(in oklab, var(--stamp-ink) 18%, transparent);
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--stamp-ink) 70%, var(--paper));
+}
+.st-stamps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  align-items: center;
+  justify-items: center;
+}
+
+/* A stamp */
+.st-stamp {
+  position: relative;
+  display: grid;
+  width: 100%;
+  container-type: inline-size;
+  color: var(--stamp-ink);
+  transform: rotate(var(--tilt));
+  cursor: pointer;
+  border-radius: 0.75rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 160ms ease;
+}
+.st-stamp[data-shape="rect"],
+.st-stamp[data-shape="hex"] {
+  max-width: 21rem;
+  aspect-ratio: 3 / 2;
+}
+.st-stamp[data-shape="circle"] {
+  max-width: 13.5rem;
+  aspect-ratio: 1;
+}
+.st-stamp[data-shape="seal"] {
+  max-width: 17rem;
+  aspect-ratio: 1;
+  color: var(--color-taxi);
+}
+.st-stamp > *,
+.st-bleed {
+  grid-area: 1 / 1;
+}
+.st-border {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+}
+.st-border .st-thin {
+  stroke-width: 2;
+}
+.st-border .st-dash {
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.st-bleed {
+  display: block;
+  opacity: 0;
+  filter: blur(2.5px);
+  pointer-events: none;
+}
+.st-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  padding: 0 14cqi;
+  text-align: center;
+  text-transform: uppercase;
+}
+.st-event {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13cqi;
+  line-height: 0.95;
+}
+.st-stamp[data-shape="circle"] .st-event,
+.st-stamp[data-shape="seal"] .st-event {
+  font-size: 12.5cqi;
+}
+.st-date,
+.st-project,
+.st-result {
+  font-family: var(--font-data);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-size: 6cqi;
+}
+.st-project {
+  font-size: 5.5cqi;
+  opacity: 0.85;
+}
+.st-result {
+  margin-top: 0.2em;
+  padding: 0.1em 0.55em;
+  border: 1.5px solid currentColor;
+  border-radius: 0.3em;
+}
+.st-stamp[data-placed] .st-result {
+  background: var(--color-taxi);
+  border-color: var(--color-taxi);
+  color: var(--paper);
+  font-size: 7.5cqi;
+}
+.st-stamp:focus-visible {
+  outline: 3px solid var(--color-taxi);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .st-stamp:hover {
+    filter: drop-shadow(0 6px 10px rgb(11 26 58 / 0.18));
+  }
+}
+.st-stamp:active {
+  scale: 0.97;
+}
+.st-stamp[aria-expanded="true"] {
+  filter: drop-shadow(0 0 0.01px transparent);
+}
+
+/* Stamp slots: the placed one sits low and to the right, a little apart */
+.st-slot {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+.st-slot-solana {
+  transform: translateY(8%);
+}
+.st-slot-villagehacks {
+  transform: translate(4%, -4%);
+}
+
+/* Stamps wait off the page until it comes into view (motion on, script on) */
+.st-armed .st-stamp:not(.st-landed) {
+  opacity: 0;
+}
+
+/* Stories */
+.st-story {
+  display: block;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--stamp-ink) 18%, transparent);
+  color: var(--color-ink);
+}
+html.js .st-story {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 0;
+  border-radius: 1rem;
+  overflow-y: auto;
+  background: color-mix(in oklab, var(--paper) 55%, #fff);
+  box-shadow: 0 18px 50px -20px rgb(0 0 0 / 0.5);
+}
+html.js .st-story[data-open] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.st-story:focus {
+  outline: none;
+}
+.st-story:focus-visible {
+  outline: 3px solid var(--color-taxi);
+  outline-offset: -3px;
+}
+.st-story-event {
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.st-story-meta {
+  margin-top: 0.4rem;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  color: color-mix(in oklab, var(--color-ink) 82%, var(--color-taxi));
+}
+.st-entry {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  max-width: 58ch;
+}
+.st-entry-name {
+  font-weight: 600;
+  font-size: 1.1875rem;
+}
+.st-entry-part {
+  color: color-mix(in oklab, var(--color-ink) 72%, var(--color-cloud));
+}
+.st-entry-link {
+  justify-self: start;
+  font-weight: 500;
+  color: color-mix(in oklab, var(--color-taxi) 80%, var(--color-ink));
+}
+.st-close {
+  display: none;
+}
+html.js .st-close {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-ink) 26%, transparent);
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 120ms var(--ease-enter), border-color 160ms ease;
+}
+html.js .st-close:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  html.js .st-close:hover {
+    border-color: var(--color-taxi);
+  }
+}
+
+@media (max-width: 639px) {
+  .st-page {
+    min-height: 30rem;
+  }
+  .st-stamps {
+    gap: 1.25rem 0.5rem;
+  }
+  /* small stamps keep the essentials; the story has the rest */
+  .st-project {
+    display: none;
+  }
+  .st-event {
+    font-size: 15cqi;
+  }
+  .st-stamp[data-shape="circle"] .st-event,
+  .st-stamp[data-shape="seal"] .st-event {
+    font-size: 14cqi;
+  }
+  .st-date,
+  .st-result {
+    font-size: 8cqi;
+  }
+  .st-stamp[data-placed] .st-result {
+    font-size: 9cqi;
+  }
+}

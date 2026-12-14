@@ -7,11 +7,8 @@
 import {
   chapterAttrs,
   type ChapterId,
-  hackathons,
   landing,
-  offDuty,
   person,
-  skills,
 } from "@/content/profile";
 
 // Stand-ins keep their own background until their scenes are built; the sky engine
@@ -57,62 +54,6 @@ function Meta({ children }: { children: React.ReactNode }) {
 export function StandIns() {
   return (
     <>
-      <Chapter id="stopovers" tone="midnight" title="Stopovers">
-        {hackathons.map((h) => (
-          <div key={h.id} className="flex flex-col gap-2 border-t border-cloud/15 pt-5">
-            <h3 className="text-[1.25rem] font-medium text-cloud">{h.event}</h3>
-            <Meta>
-              {h.when}
-              {h.result ? `, ${h.result}` : ""}
-            </Meta>
-            {h.entries.map((e) => (
-              <p key={e.project}>
-                {e.href ? (
-                  <a className="link font-medium text-cloud" href={e.href}>
-                    {e.project}
-                  </a>
-                ) : (
-                  <span className="font-medium text-cloud">{e.project}</span>
-                )}
-                : {e.text} {e.part}
-              </p>
-            ))}
-          </div>
-        ))}
-      </Chapter>
-
-      <Chapter id="skills" tone="day" title="Crew license">
-        <dl className="grid gap-5">
-          {skills.map((s) => (
-            <div key={s.group}>
-              <dt className="font-medium text-ink">{s.group}</dt>
-              <dd>{s.items.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </Chapter>
-
-      <Chapter id="cabin" tone="midnight" title="Off duty">
-        <div>
-          <h3 className="font-medium text-cloud">{offDuty.music.heading}</h3>
-          <p>
-            {offDuty.music.artists.join(", ")}. {offDuty.music.played}
-          </p>
-        </div>
-        <div>
-          <h3 className="font-medium text-cloud">{offDuty.football.heading}</h3>
-          <p>{offDuty.football.text}</p>
-        </div>
-        <div>
-          <h3 className="font-medium text-cloud">{offDuty.photography.heading}</h3>
-          <p>{offDuty.photography.text}</p>
-        </div>
-        <div>
-          <h3 className="font-medium text-cloud">{offDuty.food.heading}</h3>
-          <p>{offDuty.food.text}</p>
-        </div>
-      </Chapter>
-
       <Chapter id="landing" tone="night" title={landing.heading}>
         <p className="text-[1.25rem] text-cloud">{landing.text}</p>
         <div className="flex flex-wrap gap-3">

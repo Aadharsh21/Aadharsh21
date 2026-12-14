@@ -11,6 +11,9 @@ import "@/chapters/takeoff.css";
 import "@/chapters/climb.css";
 import "@/chapters/cruise.css";
 import "@/chapters/manifest.css";
+import "@/chapters/stopovers.css";
+import "@/chapters/skills.css";
+import "@/chapters/cabin.css";
 
 const bigShoulders = localFont({
   src: "../fonts/BigShouldersDisplay-Variable.woff2",

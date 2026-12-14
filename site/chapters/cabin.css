@@ -1,0 +1,394 @@
+/* Chapter 8: in-flight entertainment. The cabin lights dim; a seatback screen. */
+
+.cabin {
+  --bezel: color-mix(in oklab, var(--color-night) 80%, var(--color-midnight));
+  --screen: color-mix(in oklab, var(--color-midnight) 70%, var(--color-night));
+  position: relative;
+  color: var(--color-cloud);
+  /* the cabin lights go down: daylight dims to cabin night */
+  background: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-sky) 70%, var(--color-cloud)),
+      color-mix(in oklab, var(--color-sky) 50%, var(--color-midnight)) 16svh,
+      var(--color-midnight) 34svh,
+      var(--color-night)
+    )
+    var(--color-night);
+  padding: 34svh var(--gutter) clamp(5rem, 14vh, 9rem);
+}
+.cb-inner {
+  max-width: 84rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: center;
+}
+@media (min-width: 1200px) {
+  .cb-inner {
+    grid-template-columns: 4fr 8fr;
+    min-height: min(100svh - var(--bar-h), 52rem);
+  }
+}
+.cb-title {
+  font-weight: 800;
+  font-size: min(clamp(3.5rem, 9vw, 7.5rem), 16vw);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.cb-lede {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  color: var(--color-cloud-sky);
+}
+
+/* The seat back and its screen */
+.cb-seat {
+  padding: clamp(0.6rem, 1.4vw, 1rem);
+  border-radius: 1.5rem;
+  background: var(--bezel);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 30px 80px -30px rgb(0 0 0 / 0.8);
+}
+.cb-screen {
+  border-radius: 1rem;
+  background: var(--screen);
+  overflow: hidden;
+}
+/* Power on: plays once as the screen comes into view; the screen is on by default */
+.cb-screen.cb-booting {
+  animation: cb-power 700ms var(--ease-enter);
+}
+.cb-screen.cb-booting .cb-channels {
+  animation: cb-boot 700ms var(--ease-enter);
+}
+@keyframes cb-power {
+  from {
+    filter: brightness(0.2);
+  }
+}
+@keyframes cb-boot {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+.cb-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 0.9375rem;
+  color: var(--color-cloud-dim);
+}
+.cb-bar-data {
+  font-family: var(--font-data);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.cb-body {
+  display: grid;
+}
+@media (min-width: 900px) {
+  .cb-body {
+    grid-template-columns: 13.5rem 1fr;
+    min-height: min(30rem, 62svh);
+  }
+}
+
+/* Channel guide */
+.cb-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+@media (min-width: 900px) {
+  .cb-tabs {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-hairline);
+  }
+}
+.cb-tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: 0.6rem;
+  color: var(--color-cloud-dim);
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease-enter);
+}
+.cb-tab:active {
+  transform: scale(0.97);
+}
+.cb-tab-n {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cloud-faint);
+}
+.cb-tab[aria-selected="true"] {
+  background: var(--color-taxi);
+  color: var(--color-cloud);
+}
+.cb-tab[aria-selected="true"] .cb-tab-n {
+  color: var(--color-cloud);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cb-tab[aria-selected="false"]:hover {
+    background: color-mix(in oklab, var(--color-cloud) 8%, transparent);
+    color: var(--color-cloud);
+  }
+}
+.cb-tab:focus-visible {
+  outline: 2px solid var(--color-taxi-night);
+  outline-offset: 2px;
+}
+
+/* Channels share one cell, so the screen keeps the height of the tallest */
+.cb-channels {
+  display: grid;
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+}
+.cb-ch {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+html.js .cb-ch {
+  opacity: 0;
+  transform: translateY(6px);
+  visibility: hidden;
+  transition:
+    opacity 120ms var(--ease-exit),
+    transform 120ms var(--ease-exit),
+    visibility 0s 120ms;
+}
+html.js .cb-ch[data-active] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-enter) 60ms,
+    transform 240ms var(--ease-enter) 60ms,
+    visibility 0s;
+}
+html:not(.js) .cb-tabs {
+  display: none;
+}
+html:not(.js) .cb-channels {
+  gap: 2.5rem;
+}
+html:not(.js) .cb-ch {
+  grid-area: auto;
+}
+
+.cb-ch-label {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-taxi-night);
+}
+.cb-ch-text {
+  max-width: 52ch;
+  color: var(--color-cloud-dim);
+}
+.cb-ch-text .link {
+  color: var(--color-taxi-night);
+  font-weight: 500;
+}
+
+/* Music */
+.cb-artists {
+  display: grid;
+  gap: 0.1rem;
+}
+.cb-artists li {
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--color-cloud);
+}
+.cb-artists li:nth-child(even) {
+  color: var(--color-cloud-sky);
+}
+
+/* Football */
+.cb-ch-football {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .cb-ch-football {
+    grid-template-columns: auto 1fr;
+  }
+}
+.cb-jersey {
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 16vw, 10.5rem);
+  aspect-ratio: 5 / 6;
+  border-radius: 1.4rem 1.4rem 0.8rem 0.8rem;
+  background: var(--color-taxi);
+  clip-path: polygon(22% 0, 78% 0, 100% 16%, 88% 32%, 84% 100%, 16% 100%, 12% 32%, 0 16%);
+}
+.cb-jersey span {
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+  color: var(--color-cloud);
+}
+.cb-football-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.cb-pitch {
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+.cb-pitch-turf {
+  fill: color-mix(in oklab, var(--color-midnight) 70%, var(--color-sky));
+}
+.cb-pitch-lines {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-cloud) 40%, transparent);
+  stroke-width: 1;
+}
+.cb-pos circle {
+  fill: var(--color-taxi);
+  stroke: var(--color-cloud);
+  stroke-width: 1.5;
+}
+.cb-pos text {
+  fill: var(--color-cloud);
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 11px;
+}
+.cb-pitch-arrow {
+  fill: none;
+  stroke: color-mix(in oklab, var(--color-cloud) 55%, transparent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Prints on a table */
+.cb-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.75rem 0 1rem;
+}
+.cb-print {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.4rem 0.4rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--color-cloud);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.7);
+}
+.cb-print svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.2rem;
+}
+.cb-print figcaption {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: color-mix(in oklab, var(--color-ink) 70%, var(--color-cloud));
+}
+.cb-table .cb-print:nth-child(1) {
+  transform: rotate(-5deg) translateY(6px);
+}
+.cb-table .cb-print:nth-child(2) {
+  transform: rotate(3deg);
+}
+.cb-table .cb-print:nth-child(3) {
+  transform: rotate(-2deg) translateY(10px);
+}
+.cb-table .cb-print:nth-child(4) {
+  transform: rotate(6deg) translateY(2px);
+}
+/* the prints fan out each time the channel comes on */
+html.js .cb-ch[data-active] .cb-table .cb-print {
+  animation: cb-fan 520ms var(--ease-enter) backwards;
+}
+html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(2) {
+  animation-delay: 50ms;
+}
+html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(3) {
+  animation-delay: 100ms;
+}
+html.js .cb-ch[data-active] .cb-table .cb-print:nth-child(4) {
+  animation-delay: 150ms;
+}
+@keyframes cb-fan {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    rotate: -4deg;
+  }
+}
+.cb-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+.cb-print-sky1 {
+  stop-color: color-mix(in oklab, var(--color-sky) 80%, var(--color-cloud));
+}
+.cb-print-sky2 {
+  stop-color: color-mix(in oklab, var(--color-cloud) 80%, var(--color-sky));
+}
+.cb-print-sun {
+  fill: var(--color-cloud);
+}
+.cb-print-far {
+  fill: color-mix(in oklab, var(--color-sky) 50%, var(--color-midnight));
+}
+.cb-print-near {
+  fill: var(--color-midnight);
+}
+@media (max-width: 639px) {
+  .cb-table {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-screen.cb-booting,
+  html.js .cb-ch,
+  html.js .cb-ch[data-active] {
+    transition-duration: 0s;
+  }
+  html.js .cb-ch[data-active] .cb-table .cb-print,
+  .cb-screen.cb-booting,
+  .cb-screen.cb-booting .cb-channels {
+    animation: none;
+  }
+}
