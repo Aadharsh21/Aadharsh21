@@ -41,6 +41,8 @@ const barlow = localFont({
   ],
   variable: "--font-barlow",
   display: "swap",
+  // the board's tiles stay blank until they flip, so this font has time to arrive
+  preload: false,
 });
 
 const description = `${person.intro} ${person.availability}`;

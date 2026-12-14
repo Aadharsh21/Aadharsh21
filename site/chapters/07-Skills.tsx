@@ -4,11 +4,12 @@
  * A crew license card with the four skill groups from the resume. The contrail runs down the
  * card as you scroll and a checkmark draws beside each group as it passes. Tools with a record
  * of where they were used are buttons: tap one and the card says where, with links back into
- * the flight. Logos are Simple Icons (CC0); tools without an open logo get a monogram.
+ * the flight. Logos are Simple Icons (CC0), served as one sprite; tools without an open logo
+ * get a monogram.
  */
 
 import { chapterAttrs, education, person, skills, skillUse } from "@/content/profile";
-import { LOGOS } from "@/components/logos";
+import { LOGO_IDS } from "@/components/logos";
 import { SkillsScene } from "./SkillsScene";
 
 const MONO: Record<string, string> = {
@@ -29,11 +30,11 @@ const MONO: Record<string, string> = {
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 function Mark({ tool }: { tool: string }) {
-  const d = LOGOS[tool];
-  if (d)
+  const id = LOGO_IDS[tool];
+  if (id)
     return (
       <svg viewBox="0 0 24 24" className="sk-logo" aria-hidden="true">
-        <path d={d} />
+        <use href={`/logos.svg#${id}`} />
       </svg>
     );
   return (
