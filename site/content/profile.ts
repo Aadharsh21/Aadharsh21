@@ -137,7 +137,7 @@ export const dubai = {
       role: "Biotech research intern",
       org: "Manipal University Dubai",
       when: "Summer 2023",
-      text: "Lab work screening plant-derived compounds for anticancer potential.",
+      text: "Worked with researchers studying organic, plant-derived compounds for anticancer potential, and ran the full lab workflow myself, through to PCR.",
     },
     {
       id: "bank",
