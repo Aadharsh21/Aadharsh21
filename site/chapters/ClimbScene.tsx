@@ -8,7 +8,7 @@
 import { useEffect } from "react";
 import { drawDubai } from "@/components/drawDubai";
 import { setAnchor, setSceneStatus } from "@/motion/flightState";
-import { enterSceneMode, loadGsap, motionAllowed, whenIdle, whenNear } from "@/motion/scenes";
+import { enterSceneMode, loadGsap, motionAllowed, refreshWhenIdle, whenIdle, whenNear } from "@/motion/scenes";
 
 function coast(width: number) {
   return width < 768 ? { c0: 0.3, c1: 0.0 } : { c0: 0.5, c1: -0.05 };
@@ -181,8 +181,7 @@ export function ClimbScene() {
           setAnchor("climb", () => tl.scrollTrigger?.start ?? 0);
         }, el);
 
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
+        refreshWhenIdle(ScrollTrigger);
         cleanup = () => ctx.revert();
       });
     }

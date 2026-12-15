@@ -99,7 +99,7 @@ function ProjectScreen({ p, n, total }: { p: Project; n: number; total: number }
 const CAPTIONS: Record<string, string> = {
   mutagate: "Illustration: a Mutagate comment on a pull request",
   reflex: "Illustration: a repeated task rerun by Reflex, plus its held-out eval",
-  stealz: "The Stealz math on one bag from two shops",
+  stealz: "Illustration: the Stealz math on one bag from two shops",
   keepers: "Illustration with sample frames: a five-shot burst, culled",
   whoknows: "Illustration: a question routed between teammates' agents",
 };

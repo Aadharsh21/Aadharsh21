@@ -15,7 +15,7 @@ import { useEffect } from "react";
 import { runFlaps, setFlapText } from "@/components/flapEngine";
 import { padFlap } from "@/components/SplitFlap";
 import { setAnchor, setSceneStatus } from "@/motion/flightState";
-import { enterSceneMode, loadGsap, motionAllowed, whenNear } from "@/motion/scenes";
+import { enterSceneMode, loadGsap, motionAllowed, refreshWhenIdle, whenNear } from "@/motion/scenes";
 
 const TOUCHDOWN = 0.62; // keep in step with jet3d.ts
 
@@ -197,8 +197,7 @@ export function LandingScene() {
         const io = new IntersectionObserver(([e]) => jet?.setVisible(!!e?.isIntersecting));
         io.observe(stage);
 
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
+        refreshWhenIdle(ScrollTrigger);
         cleanup = () => {
           ctx.revert();
           ro.disconnect();

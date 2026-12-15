@@ -67,12 +67,29 @@ function watchHeight(st: GsapModule["ScrollTrigger"]) {
     t = window.setTimeout(() => {
       const h = document.body.scrollHeight;
       if (Math.abs(h - last) < 2) return;
-      st.refresh();
+      refreshWhenIdle(st);
       last = document.body.scrollHeight;
     }, 160);
   });
   ro.observe(document.body);
   st.addEventListener("refresh", () => (last = document.body.scrollHeight));
+}
+
+let lastScroll = 0;
+if (typeof window !== "undefined")
+  window.addEventListener("scroll", () => (lastScroll = performance.now()), { passive: true });
+
+/**
+ * Re-measure every scene, but only once scrolling pauses: a refresh resets the scroll position
+ * internally, which would cut a fling or a jump short.
+ */
+export function refreshWhenIdle(st: GsapModule["ScrollTrigger"]) {
+  st.sort();
+  const attempt = () => {
+    if (performance.now() - lastScroll < 140) window.setTimeout(attempt, 160);
+    else st.refresh();
+  };
+  attempt();
 }
 
 export function loadGsap(): Promise<GsapModule> {

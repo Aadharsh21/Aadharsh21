@@ -18,7 +18,7 @@
 import { useEffect, useRef } from "react";
 import { flipFlightStatus } from "@/components/boardApi";
 import { flyTo, setAnchor, setSceneStatus } from "@/motion/flightState";
-import { enterSceneMode, loadGsap, motionAllowed } from "@/motion/scenes";
+import { enterSceneMode, loadGsap, motionAllowed, refreshWhenIdle } from "@/motion/scenes";
 
 const PERIOD = 360; // repeat length of the runway light pattern (90, 120 and 180px rows), px
 
@@ -152,8 +152,7 @@ export function Ground({ children }: { children: React.ReactNode }) {
         return () => hero.removeEventListener("focusin", onFocus);
       }, el);
 
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
+      refreshWhenIdle(ScrollTrigger);
       cleanup = () => ctx.revert();
     });
 

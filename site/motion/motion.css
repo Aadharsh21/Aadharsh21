@@ -35,7 +35,7 @@
   display: flex;
   align-items: center;
   /* with large text the pill shortens instead of running into the links beside it */
-  max-width: calc(100vw - 2 * var(--gutter) - 10rem);
+  max-width: calc(100vw - 2 * var(--gutter) - 7.5rem);
   overflow: hidden;
   white-space: nowrap;
   gap: 0.625rem;

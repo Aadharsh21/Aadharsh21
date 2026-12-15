@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type Lenis from "lenis";
+import { flyTo } from "./flightState";
 
 /**
  * Lenis smooths the wheel on desktop only. Touch keeps native scroll,
@@ -20,7 +21,7 @@ export function SmoothScroll() {
       if (lenis || reduce.matches || !fine.matches) return;
       const { default: LenisCtor } = await import("lenis");
       if (!alive || lenis || reduce.matches || !fine.matches) return;
-      lenis = new LenisCtor({ lerp: 0.1, smoothWheel: true, anchors: true, autoRaf: true });
+      lenis = new LenisCtor({ lerp: 0.1, smoothWheel: true, autoRaf: true });
       (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     };
     const stop = () => {
@@ -51,11 +52,28 @@ export function SmoothScroll() {
     };
     document.addEventListener("focusin", onFocus);
 
+    // In-page links (skip link, project index, "used in" links) fly through flyTo, which keeps
+    // correcting while scenes on the way settle; the target then takes focus for keyboard users.
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      const id = a?.getAttribute("href")?.slice(1);
+      if (!a || !id || !document.getElementById(id)) return;
+      e.preventDefault();
+      history.replaceState(null, "", `#${id}`);
+      flyTo(id);
+      const target = document.getElementById(id)!;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      window.setTimeout(() => target.focus({ preventScroll: true }), 60);
+    };
+    document.addEventListener("click", onClick);
+
     void start();
     reduce.addEventListener("change", sync);
     fine.addEventListener("change", sync);
     return () => {
       document.removeEventListener("focusin", onFocus);
+      document.removeEventListener("click", onClick);
       cancelAnimationFrame(raf);
       clearTimeout(later);
       reduce.removeEventListener("change", sync);

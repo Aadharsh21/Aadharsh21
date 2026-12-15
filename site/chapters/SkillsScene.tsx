@@ -8,7 +8,7 @@
  */
 
 import { useEffect } from "react";
-import { loadGsap, motionAllowed, whenNear } from "@/motion/scenes";
+import { loadGsap, motionAllowed, refreshWhenIdle, whenNear } from "@/motion/scenes";
 
 export function SkillsScene() {
   useEffect(() => {
@@ -68,8 +68,7 @@ export function SkillsScene() {
               refreshPriority: -1,
             });
           }, el);
-          ScrollTrigger.sort();
-          ScrollTrigger.refresh();
+          refreshWhenIdle(ScrollTrigger);
           cleanup = () => ctx.revert();
         });
     }

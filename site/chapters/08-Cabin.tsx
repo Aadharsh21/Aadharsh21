@@ -149,7 +149,7 @@ export function Cabin() {
                   <p className="cb-ch-text">
                     {photography.text}{" "}
                     <a className="link" href="#p-keepers">
-                      See Keepers
+                      See Keepers, the photo culling app I built
                     </a>
                   </p>
                 </div>

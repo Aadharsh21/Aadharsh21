@@ -70,12 +70,52 @@ export function formatAltitude(ft: number) {
   return `${rounded.toLocaleString("en-US")} FT`;
 }
 
-/** Smoothly scroll to a chapter, through Lenis when it is running. */
-export function flyTo(chapter: string) {
-  const y = anchorOf(chapter);
+/**
+ * Where an id lives right now: a chapter's registered anchor (pinned scenes know their own
+ * start), else the element's top, less the top bar.
+ */
+function targetY(id: string): number | null {
+  const fn = anchors.get(id);
+  if (fn) return fn();
+  const el = document.getElementById(id);
+  if (!el) return null;
+  return el.getBoundingClientRect().top + window.scrollY - (id.startsWith("p-") ? 72 : 0);
+}
+
+let settleTimers: number[] = [];
+
+/**
+ * Fly to a chapter or any element id. Scenes between here and there set themselves up as the
+ * page passes them and can move the target, so the jump checks again a few times as they
+ * settle and corrects itself. With Lenis (desktop) the flight is smooth; on touch, where a
+ * re-measure would cancel a native smooth scroll, it is an instant jump.
+ */
+export function flyTo(id: string) {
+  const y = targetY(id);
   if (y == null) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
-  if (lenis && !reduce) lenis.scrollTo(y, { duration: 1.4 });
-  else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  const go = (to: number, smooth: boolean) => {
+    if (lenis && !reduce) lenis.scrollTo(to, smooth ? { duration: 1.2 } : { immediate: true });
+    else window.scrollTo({ top: to, behavior: "instant" as ScrollBehavior });
+  };
+  settleTimers.forEach(clearTimeout);
+  go(y, true);
+  const correct = () => {
+    const now = targetY(id);
+    if (now != null && Math.abs(now - window.scrollY) > 4) go(now, false);
+  };
+  // after the smooth flight (desktop) or right away (touch), then as late scenes settle
+  const base = lenis && !reduce ? 1300 : 0;
+  settleTimers = [base + 120, base + 500, base + 1100, base + 2000].map((t) => window.setTimeout(correct, t));
+  // a visitor who scrolls in the meantime takes over
+  const cancel = () => {
+    settleTimers.forEach(clearTimeout);
+    settleTimers = [];
+  };
+  window.setTimeout(() => {
+    window.addEventListener("wheel", cancel, { once: true, passive: true });
+    window.addEventListener("touchstart", cancel, { once: true, passive: true });
+    window.addEventListener("keydown", cancel, { once: true });
+  }, 50);
 }

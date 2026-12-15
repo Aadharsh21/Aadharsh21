@@ -8,12 +8,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Rate = { label: string; value: number; digits: number; suffix?: string; fx: boolean };
+type Rate = { label: string; value: number; digits: number; suffix?: string; fx: boolean; pegged?: boolean };
 
 const START: Rate[] = [
   { label: "FD 6 months", value: 4.25, digits: 2, suffix: "%", fx: false },
   { label: "FD 1 year", value: 4.5, digits: 2, suffix: "%", fx: false },
-  { label: "USD / AED", value: 3.6725, digits: 4, fx: true },
+  // the dirham is pegged to the dollar, so this one never moves
+  { label: "USD / AED", value: 3.6725, digits: 4, fx: true, pegged: true },
   { label: "EUR / AED", value: 3.981, digits: 4, fx: true },
   { label: "INR / AED", value: 0.0432, digits: 4, fx: true },
 ];
@@ -37,16 +38,17 @@ export function BankPhone() {
       n += 1;
       setRates((prev) =>
         prev.map((r) => {
+          if (r.pegged) return r;
           if (r.fx) {
             const drift = (Math.random() - 0.5) * (r.value * 0.0012);
             return { ...r, value: r.value + drift };
           }
-          // Deposit rates move rarely, and in quarter points
+          // Deposit rates move rarely, in small steps
           if (n % 6 === 0 && Math.random() < 0.5) return { ...r, value: r.value + (Math.random() < 0.5 ? -0.05 : 0.05) };
           return r;
         }),
       );
-      setTick((t) => t.map((x, i) => (START[i]!.fx || n % 6 === 0 ? x + 1 : x)));
+      setTick((t) => t.map((x, i) => (START[i]!.pegged ? x : START[i]!.fx || n % 6 === 0 ? x + 1 : x)));
     }, 1600);
     return () => {
       io.disconnect();

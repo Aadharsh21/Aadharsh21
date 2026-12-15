@@ -47,7 +47,16 @@ const barlow = localFont({
 
 const description = `${person.intro} ${person.availability}`;
 
+const preview = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Boarding pass for Aadharsh Arunn: Madurai to your team, boards summer 2027.",
+};
+
 export const metadata: Metadata = {
+  // the production address assigned on Vercel; previews resolve the image against it too
+  metadataBase: new URL("https://aadharsh.vercel.app"),
   title: person.name,
   description,
   authors: [{ name: person.name, url: person.links.github }],
@@ -59,8 +68,9 @@ export const metadata: Metadata = {
     description,
     type: "website",
     siteName: person.name,
+    images: [preview],
   },
-  twitter: { card: "summary_large_image", title: person.name, description },
+  twitter: { card: "summary_large_image", title: person.name, description, images: [preview] },
 };
 
 export const viewport: Viewport = {

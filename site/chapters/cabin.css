@@ -193,6 +193,9 @@ html.js .cb-ch[data-active] {
 html:not(.js) .cb-tabs {
   display: none;
 }
+html:not(.js) .cb-body {
+  grid-template-columns: 1fr;
+}
 html:not(.js) .cb-channels {
   gap: 2.5rem;
 }
@@ -226,7 +229,7 @@ html:not(.js) .cb-ch {
   font-weight: 800;
   font-size: min(clamp(2rem, 4.4vw, 3.4rem), 11vw);
   line-height: 0.95;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-transform: uppercase;
   color: var(--color-cloud);
 }

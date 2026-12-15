@@ -58,7 +58,11 @@ export function Cruise() {
               {education.coursework.map((g) => (
                 <div key={g.group} className="cr-group">
                   <dt>{g.group}</dt>
-                  <dd className="cr-code">{g.courses.map((c) => c.split(" ").slice(0, 2).join(" ")).join(", ")}</dd>
+                  <dd className="cr-code">
+                    {g.courses
+                      .map((c) => c.split(" ").slice(0, 2).join(" ") + (c.includes("(Spring 2027)") ? " (Spring 2027)" : ""))
+                      .join(", ")}
+                  </dd>
                 </div>
               ))}
             </dl>

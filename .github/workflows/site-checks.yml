@@ -1,0 +1,45 @@
+# Screenshots, scores and accessibility checks on every push that touches the site.
+name: Site checks
+
+on:
+  push:
+    paths: ["site/**", ".github/workflows/site-checks.yml"]
+  pull_request:
+    paths: ["site/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Serve the build
+        run: |
+          npx serve out -l 4322 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4322/ > /dev/null && break; sleep 1; done
+      - name: Overflow, page errors and axe, with a screenshot of every chapter
+        run: npm run check
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chapter-screenshots
+          path: site/check-output
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./site/lighthouserc.json
+          uploadArtifacts: true

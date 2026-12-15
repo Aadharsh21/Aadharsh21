@@ -179,8 +179,8 @@
 .pm-cmd-text {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
+  /* wraps on the narrowest phones rather than scrolling sideways */
+  overflow-wrap: anywhere;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.9375rem;
   scrollbar-width: none;

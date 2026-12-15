@@ -9,7 +9,7 @@
  */
 
 import { useEffect } from "react";
-import { loadGsap, motionAllowed, whenNear } from "@/motion/scenes";
+import { loadGsap, motionAllowed, refreshWhenIdle, whenNear } from "@/motion/scenes";
 
 type Gsap = Awaited<ReturnType<typeof loadGsap>>["gsap"];
 type TL = ReturnType<Gsap["timeline"]>;
@@ -194,8 +194,7 @@ export function ManifestScene() {
             });
           });
         }, el);
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
+        refreshWhenIdle(ScrollTrigger);
         cleanup = () => ctx.revert();
       });
     return () => {

@@ -171,7 +171,7 @@ export const education = {
         "CSE 320 Design and Synthesis of Digital Hardware",
         "CSE 325 Embedded Microprocessor Systems",
         "EEE 202 Circuits I",
-        "EEE 334 Circuits II",
+        "EEE 334 Circuits II (Spring 2027)",
       ],
     },
     {
@@ -187,7 +187,7 @@ export const education = {
     },
     {
       group: "Capstone",
-      courses: ["CSE 423 Systems Capstone Project I", "CSE 424 Systems Capstone Project II"],
+      courses: ["CSE 423 Systems Capstone Project I", "CSE 424 Systems Capstone Project II (Spring 2027)"],
     },
   ],
 } as const;
@@ -446,7 +446,7 @@ export const skillUse: Record<string, Use[]> = {
   "Embedded C": [{ label: "ASU hardware courses" }],
   FPGA: [{ label: "ASU hardware courses" }],
   "Git/GitHub": [{ label: "Every project above" }],
-  "GitHub Actions CI": [P("mutagate", "Mutagate"), { label: "tracegate", href: "#cruise" }],
+  "GitHub Actions CI": [P("mutagate", "Mutagate")],
   Vercel: [SITE],
 };
 
@@ -461,7 +461,7 @@ export const offDuty = {
     text: "My first jersey number. Attacking midfield or left wing. Liverpool supporter.",
     positions: ["Attacking midfield", "Left wing"],
   },
-  photography: { heading: "Photography", text: "My own shots. Keepers started here." },
+  photography: { heading: "Photography", text: "My own shots." },
   food: { heading: "Food and places", text: "Food, and exploring places nearby." },
 } as const;
 
